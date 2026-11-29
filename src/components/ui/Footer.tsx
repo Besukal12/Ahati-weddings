@@ -5,13 +5,12 @@ import { SOCIALS } from "./SocialIcons";
 /* ---------- Content (edit text and links here) ---------- */
 const LINK_GROUPS = [
   {
-    title: "Shop",
+    title: "Planning",
     links: [
-      { label: "Venues", href: "/services/venues" },
-      { label: "Catering", href: "/services/catering" },
-      { label: "Decoration", href: "/services/decoration" },
-      { label: "Photography", href: "/services/photography" },
-      { label: "Transportation", href: "/services/transportation" },
+      { label: "Our Packages", href: "/services" },
+      { label: "Planning Areas", href: "/services/budget-management" },
+      { label: "Vendor Coordination", href: "/vendors" },
+      { label: "Wedding Gallery", href: "/gallery" },
     ],
   },
   {
@@ -23,11 +22,6 @@ const LINK_GROUPS = [
     ],
   },
 ];
-
-const CONTACT = {
-  email: "hello@ahatiweddings.com", // replace with your real email
-  phone: "+251 900 000 000", // replace with your real phone
-};
 
 /* ---------- Shared styles ---------- */
 const headingStyle = "font-heading text-base uppercase tracking-wide text-gold-second";
@@ -79,18 +73,6 @@ function ContactBlock() {
           className="transition-transform duration-300 group-hover:translate-x-1"
         />
       </Link>
-
-      <div className="flex min-w-0 flex-col gap-1 text-sm sm:text-base">
-        <a href={`mailto:${CONTACT.email}`} className={`break-all ${linkStyle}`}>
-          {CONTACT.email}
-        </a>
-        <a
-          href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
-          className={linkStyle}
-        >
-          {CONTACT.phone}
-        </a>
-      </div>
 
       {SOCIALS.length > 0 && (
         <ul className="flex items-center gap-4 text-gold-second">
@@ -183,7 +165,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <p className="py-5 text-center text-xs text-ivory/80 sm:text-left sm:text-sm">
-          &copy; 2026/7 Ahati Weddings. All rights reserved.
+          &copy; {new Date().getFullYear()} Ahati Weddings. All rights reserved.
         </p>
       </div>
     </footer>

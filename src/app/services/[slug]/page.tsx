@@ -72,8 +72,8 @@ export default async function ServicePage({ params }: Params) {
                 </li>
               ))}
             </ul>
-            <Link href={`/contact?service=${s.slug}`} className="group mt-8 inline-flex items-center gap-2 rounded-full bg-burgundy px-7 py-3.5 font-bold text-ivory transition-all hover:bg-gold hover:text-burgundy hover:shadow-lg">
-              Request this service
+            <Link href={`/contact?service=${encodeURIComponent("Other planning support")}`} className="group mt-8 inline-flex items-center gap-2 rounded-full bg-burgundy px-7 py-3.5 font-bold text-ivory transition-all hover:bg-gold hover:text-burgundy hover:shadow-lg">
+              Discuss this planning area
               <ArrowRight size={20} className="transition-transform duration-300 group-hover:translate-x-1.5" />
             </Link>
           </Reveal>

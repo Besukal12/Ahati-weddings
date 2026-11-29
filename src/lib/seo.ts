@@ -4,7 +4,7 @@ export const SITE_URL = "https://ahati-weddings.vercel.app";
 export const SITE_NAME = "Ahati Weddings";
 export const SITE_TITLE = "Ahati Weddings | Ethiopian Orthodox Wedding Planning";
 export const SITE_DESCRIPTION =
-  "Ahati Weddings specializes in Ethiopian Orthodox Church wedding planning and vendor management, helping couples organize their day with care and respect for the traditions meaningful to them.";
+  "Ahati Weddings offers full wedding planning and wedding-day coordination for Ethiopian Orthodox weddings, including support with budgets, vendors, timelines, rehearsals, and family coordination.";
 
 type PageMetadataInput = {
   title: string;

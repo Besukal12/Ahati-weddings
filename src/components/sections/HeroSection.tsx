@@ -3,12 +3,6 @@ import Image from "next/image";
 import { ArrowRight, Asterisk, Images } from "lucide-react";
 import { BackgroundDecor } from "./HeroBackgroundDecor";
 
-const STATS = [
-  { value: "500", label: "Happy Couples" },
-  { value: "120", label: "Weddings Planned" },
-  { value: "50", label: "Trusted Vendors" },
-];
-
 export function HeroSection() {
   return (
     <>
@@ -41,9 +35,9 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-5 text-lg font-semibold leading-snug text-white sm:text-xl md:mt-6 md:text-2xl">
-              Ethiopian Orthodox Church wedding planning,
+              Full wedding planning and wedding-day coordination,
               <br />
-              coordinated with care for your traditions.
+              thoughtfully arranged around your traditions.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 md:mt-7">
@@ -66,25 +60,6 @@ export function HeroSection() {
               </Link>
             </div>
 
-            {/* Stats */}
-            <dl className="mt-8 hidden items-center gap-6 sm:flex md:mt-10 md:gap-10">
-              {STATS.map(({ value, label }, i) => (
-                <div
-                  key={label}
-                  className={
-                    i > 0 ? "border-l border-white/20 pl-6 md:pl-10" : ""
-                  }
-                >
-                  <dt className="font-display text-3xl font-black text-white md:text-4xl">
-                    {value}
-                    <span className="text-gold">+</span>
-                  </dt>
-                  <dd className="mt-1 text-[0.7rem] font-semibold uppercase tracking-wider text-white/70 md:text-xs">
-                    {label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
 

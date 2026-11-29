@@ -37,23 +37,23 @@ export function VendorSection() {
         <div className="flex flex-col items-start z-10">
           <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm md:text-base">
             <Asterisk className="size-5 md:size-6" strokeWidth={3} />
-            <span>Our Vendors</span>
+            <span>Vendor Coordination</span>
           </div>
 
           <h2 className="font-heading text-[clamp(3rem,12vw,4.5rem)] uppercase leading-[0.9] text-burgundy lg:text-[clamp(3.5rem,5.5vw,5.5rem)]">
-            <span className="block">Discover</span>
-            <span className="block">Trusted Vendors</span>
+            <span className="block">The right</span>
+            <span className="block">people, aligned</span>
           </h2>
 
           <p className="mt-5 max-w-sm text-base font-medium leading-snug text-texts sm:text-lg md:mt-6">
-            Find the best vendors for your special day.
+            Vendor management is one part of Ahati’s full planning service. We help bring suppliers into the wedding plan, timeline, and budget.
           </p>
 
           <Link
             href="/vendors"
             className="group mt-6 inline-flex items-center gap-2 rounded-full border-2 border-burgundy px-6 py-2.5 text-sm font-bold text-burgundy transition-colors hover:border-gold hover:bg-gold sm:text-base"
           >
-            Browse Vendors
+            Explore Coordination
             <ArrowRight
               size={18}
               className="transition-transform duration-300 group-hover:translate-x-1"
@@ -62,8 +62,8 @@ export function VendorSection() {
         </div>
 
         <h1 className="absolute text-right flex w-[92%] flex-col justify-end-safe whitespace-nowrap font-heading text-[clamp(3rem,20vw,15rem)] uppercase leading-none text-burgundy opacity-30 [-webkit-text-fill-color:transparent] [-webkit-text-stroke:2px_currentColor] md:opacity-40 md:[-webkit-text-stroke:3px_currentColor]">
-          <span>Better</span>
-          <span>Services</span>
+          <span>Wedding</span>
+          <span>Planning</span>
         </h1>
 
         {/* RIGHT: cards */}

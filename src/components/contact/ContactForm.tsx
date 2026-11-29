@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { SERVICES } from "@/lib/services";
+
 
 const input =
   "peer w-full rounded-xl border-2 border-burgundy/20 bg-white px-4 pb-2 pt-6 text-base font-medium text-black outline-none transition-colors placeholder-transparent focus:border-gold";
@@ -35,15 +35,15 @@ function Confetti() {
 export function ContactForm({ defaultService = "", vendor = "" }: { defaultService?: string; vendor?: string }) {
   const [sent, setSent] = useState(false);
   const [picked, setPicked] = useState<string[]>(defaultService ? [defaultService] : []);
-  const [guests, setGuests] = useState(200);
+  const [guests, setGuests] = useState(150);
 
   if (sent) {
     return (
       <div role="status" className="animate-rise relative flex flex-col items-start gap-3 overflow-hidden rounded-3xl bg-white p-8 shadow-md sm:p-12">
         <Confetti />
         <CheckCircle2 className="size-14 text-gold" />
-        <h2 className="font-heading text-5xl uppercase text-burgundy">Thank you!</h2>
-        <p className="text-lg font-medium text-texts">We received your request and will reach out within 24 hours.</p>
+        <h2 className="font-heading text-4xl uppercase text-burgundy">Form preview</h2>
+        <p className="text-lg font-medium text-texts">This form is currently a front-end preview. It does not send your details to Ahati.</p>
         <button onClick={() => setSent(false)} className="mt-2 font-bold text-burgundy underline decoration-gold underline-offset-4 hover:text-gold">
           Send another request
         </button>
@@ -55,7 +55,6 @@ export function ContactForm({ defaultService = "", vendor = "" }: { defaultServi
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        // TODO: connect to your backend / email service
         setSent(true);
       }}
       className="grid gap-5 rounded-3xl bg-white p-6 shadow-md sm:grid-cols-2 sm:p-8"
@@ -78,21 +77,21 @@ export function ContactForm({ defaultService = "", vendor = "" }: { defaultServi
       ))}
 
       <fieldset className="sm:col-span-2">
-        <legend className="mb-3 text-sm font-bold text-burgundy">What do you need? (pick any)</legend>
+        <legend className="mb-3 text-sm font-bold text-burgundy">Which package are you interested in?</legend>
         <div className="flex flex-wrap gap-2">
-          {SERVICES.map((s) => {
-            const on = picked.includes(s.slug);
+          {["Full Wedding Planning", "Wedding Day Coordination", "Vendor coordination", "Other planning support", "Not sure yet"].map((s) => {
+            const on = picked.includes(s);
             return (
               <button
                 type="button"
-                key={s.slug}
+                key={s}
                 aria-pressed={on}
-                onClick={() => setPicked((p) => (on ? p.filter((x) => x !== s.slug) : [...p, s.slug]))}
+                onClick={() => setPicked((p) => (on ? p.filter((x) => x !== s) : [...p, s]))}
                 className={`rounded-full border-2 px-4 py-2 text-sm font-bold transition-all duration-200 active:scale-95 ${
                   on ? "border-burgundy bg-burgundy text-ivory" : "border-burgundy/30 text-burgundy hover:border-gold"
                 }`}
               >
-                {on && "✓ "}{s.label}
+                {on && "✓ "}{s}
               </button>
             );
           })}
@@ -104,7 +103,7 @@ export function ContactForm({ defaultService = "", vendor = "" }: { defaultServi
         <label htmlFor="guests" className="mb-2 flex items-center justify-between text-sm font-bold text-burgundy">
           Expected guests <span className="rounded-full bg-gold px-3 py-0.5 font-heading text-lg">{guests}</span>
         </label>
-        <input id="guests" type="range" min={50} max={1500} step={25} value={guests} onChange={(e) => setGuests(+e.target.value)} className="w-full accent-[#D4AF37]" />
+        <input id="guests" name="guests" type="range" min={50} max={1500} step={25} value={guests} onChange={(e) => setGuests(+e.target.value)} className="w-full accent-[#D4AF37]" />
         <div className="flex justify-between text-xs font-semibold text-texts"><span>50</span><span>1500+</span></div>
       </div>
 
@@ -114,7 +113,7 @@ export function ContactForm({ defaultService = "", vendor = "" }: { defaultServi
       </div>
 
       <button type="submit" className="group inline-flex items-center justify-center gap-2 rounded-full bg-burgundy px-7 py-3.5 font-bold text-ivory transition-all hover:bg-gold hover:text-burgundy hover:shadow-lg active:scale-95 sm:col-span-2 sm:justify-self-start">
-        Send request
+        Preview request
         <ArrowRight size={20} className="transition-transform duration-300 group-hover:translate-x-1.5" />
       </button>
     </form>

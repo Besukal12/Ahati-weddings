@@ -1,116 +1,49 @@
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Asterisk,
-  Camera,
-  CarFront,
-  Clapperboard,
-  ConciergeBell,
-  Flower,
-  Tent,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Asterisk, Check } from "lucide-react";
 
-type Service = {
-  label: string;
-  href: string;
-  image: string;
-  Icon: LucideIcon;
-};
-
-const SERVICES: Service[] = [
-  { label: "Venues", href: "/services/venues", image: "/Ahati-decor.jpg", Icon: Tent },
-  { label: "Catering", href: "/services/catering", image: "/wedding catering.webp", Icon: ConciergeBell },
-  { label: "Decoration", href: "/services/decoration", image: "/Ahati-decor2.jpg", Icon: Flower },
-  { label: "Photography", href: "/services/photography", image: "/Ahati-decor.webp", Icon: Camera },
-  { label: "Transportation", href: "/services/transportation", image: "/wedding-car.jpg", Icon: CarFront },
-  { label: "Production", href: "/services/production", image: "/wedding-production.webp", Icon: Clapperboard },
+const PACKAGES = [
+  {
+    name: "Full Wedding Planning",
+    label: "From the first decisions to the celebration",
+    description: "For couples and families who want Ahati to guide and manage the wedding planning journey as a whole.",
+    includes: ["Budget planning and management", "Vendor selection and coordination", "Wedding timeline and planning", "Family committee organization", "Protocol and participant coordination", "Rehearsal and wedding-day coordination"],
+  },
+  {
+    name: "Wedding Day Coordination",
+    label: "You plan. Ahati coordinates.",
+    description: "For couples who have planned their wedding and want a dedicated team to organize the schedule and oversee the day.",
+    includes: ["Review of your existing plan", "Final wedding-day timeline", "Vendor and participant coordination", "Program and schedule oversight", "On-the-day coordination", "Calm support when plans change"],
+  },
 ];
 
-function ServiceCard({ label, href, image, Icon }: Service) {
-  return (
-    <Link
-      href={href}
-      className="group relative isolate flex aspect-9/6 flex-col justify-between overflow-hidden rounded-xl bg-burgundy p-5 text-white shadow-md outline-none ring-gold transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:ring-2 sm:aspect-[16/10] md:p-5 lg:aspect-[16/11] xl:aspect-[16/10]"
-    >
-      {/* Background image */}
-      <Image
-        src={image}
-        alt=""
-        fill
-        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-        className="-z-20 object-cover opacity-70 transition-transform duration-500 group-hover:scale-110"
-      />
-
-      {/* Forest gradient so text stays readable */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-burgundy via-burgundy/80 to-burgundy/10 transition-opacity duration-300 group-hover:opacity-90"
-      />
-
-      {/* Orange bottom line that grows on hover */}
-      <span
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100"
-      />
-
-      <Icon
-        className="size-9 transition-colors duration-300 group-hover:text-gold-second md:size-11"
-        strokeWidth={1.5}
-      />
-
-      <span className="flex items-center gap-2 text-sm font-semibold sm:text-base md:text-lg">
-        {label}
-        <ArrowRight
-          size={18}
-          className="transition-transform duration-300 group-hover:translate-x-1.5 group-hover:text-gold"
-        />
-      </span>
-    </Link>
-  );
-}
+const SUPPORT = ["Budget management", "Vendor management", "Wedding timeline", "Rehearsal coordination", "Wedding-day coordination", "Protocol and participant planning", "Family committee formation", "Pre-wedding education"];
 
 export default function ServicesSection() {
   return (
-    <section className="relative -mt-13 bg-ivory py-16 md:py-20 lg:py-24">
-      <div className="mx-auto grid w-[90%] max-w-[1400px] items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 xl:gap-16">
-        {/* LEFT: text */}
-        <div className="flex flex-col items-start">
-          <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm md:text-base">
-            <Asterisk className="size-5 md:size-6" strokeWidth={3} />
-            <span>Our Services</span>
-          </div>
-
-          <h2 className="font-heading text-[clamp(3rem,12vw,4.5rem)] uppercase leading-[0.9] text-burgundy lg:text-[clamp(3.5rem,5.5vw,5.5rem)]">
-            <span className="block">Explore</span>
-            <span className="block">Our Services</span>
-          </h2>
-
-          <p className="mt-5 max-w-sm text-base font-medium leading-snug text-texts sm:text-lg md:mt-6">
-            Everything you need for a perfect Ethiopian wedding.
-          </p>
-
-          <Link
-            href="/services"
-            className="group mt-5 inline-flex items-center gap-2 font-bold text-burgundy transition-colors hover:text-gold"
-          >
-            View All Services
-            <ArrowRight
-              size={20}
-              className="transition-transform duration-300 group-hover:translate-x-1.5"
-            />
-          </Link>
+    <section className="bg-ivory py-16 sm:py-20 lg:py-24">
+      <div className="mx-auto w-[90%] max-w-[1400px]">
+        <div className="mb-10 max-w-3xl">
+          <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm"><Asterisk className="size-5" strokeWidth={3} /> Ahati's packages</div>
+          <h2 className="font-heading text-[clamp(2.75rem,10vw,5.5rem)] uppercase leading-[0.92] text-burgundy">One wedding.<br /><span className="text-gold">The right support.</span></h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-texts sm:text-lg">Choose the level of planning support that fits where you are in your wedding journey.</p>
         </div>
-
-        {/* RIGHT: cards */}
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-          {SERVICES.map((service) => (
-            <li key={service.label}>
-              <ServiceCard {...service} />
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-5 lg:grid-cols-2">
+          {PACKAGES.map((pkg, index) => <article key={pkg.name} className={`rounded-3xl p-7 sm:p-9 ${index === 0 ? "bg-burgundy text-ivory" : "border border-burgundy/15 bg-white text-burgundy"}`}>
+            <p className={`text-xs font-bold uppercase tracking-widest ${index === 0 ? "text-gold-second" : "text-gold"}`}>Package 0{index + 1}</p>
+            <h3 className="mt-3 font-heading text-3xl uppercase leading-tight sm:text-4xl">{pkg.name}</h3>
+            <p className={`mt-2 font-semibold ${index === 0 ? "text-ivory/80" : "text-burgundy/70"}`}>{pkg.label}</p>
+            <p className={`mt-5 max-w-xl leading-relaxed ${index === 0 ? "text-ivory/80" : "text-texts"}`}>{pkg.description}</p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">{pkg.includes.map(item => <li key={item} className="flex items-start gap-2 text-sm leading-snug sm:text-base"><Check size={18} className={`mt-0.5 shrink-0 ${index === 0 ? "text-gold-second" : "text-gold"}`} />{item}</li>)}</ul>
+            <Link href={`/contact?service=${encodeURIComponent(pkg.name)}`} className={`mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold transition-colors ${index === 0 ? "bg-gold text-burgundy hover:bg-ivory" : "bg-burgundy text-ivory hover:bg-burgundy/90"}`}>Discuss this package <ArrowRight size={18} /></Link>
+          </article>)}
+        </div>
+        <div className="mt-14 border-t border-burgundy/15 pt-10">
+          <h3 className="font-heading text-2xl uppercase text-burgundy sm:text-3xl">What planning can include</h3>
+          <p className="mt-3 max-w-2xl text-texts">Depending on the package and your needs, Ahati can help organize these important parts of the wedding:</p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{SUPPORT.map((item, i) => <li key={item} className="flex items-center gap-3 rounded-xl bg-white/70 p-4"><span className="font-heading text-xl text-gold">0{i + 1}</span><span className="font-semibold text-burgundy">{item}</span></li>)}</ul>
+          <p className="mt-4 text-sm text-texts/80">Final package inclusions are confirmed with Ahati during your consultation.</p>
+        </div>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-gold-second p-6 sm:p-8"><div><h3 className="font-heading text-2xl uppercase text-burgundy">Need a vendor as part of your plan?</h3><p className="mt-2 text-burgundy/75">Vendor coordination supports the planning service. It is not the whole Ahati experience.</p></div><Link href="/vendors" className="inline-flex items-center gap-2 rounded-full bg-burgundy px-5 py-3 font-bold text-ivory">Meet vendor categories <ArrowRight size={18} /></Link></div>
       </div>
     </section>
   );

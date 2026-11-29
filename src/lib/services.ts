@@ -7,59 +7,14 @@ export type ServiceItem = {
   includes: string[];
 };
 
+// Planning areas described by Ahati. Package scope is agreed directly with the client.
 export const SERVICES: ServiceItem[] = [
-  {
-    slug: "venues",
-    label: "Venues",
-    image: "/Ahati-decor.jpg",
-    tagline: "The right place for every ceremony and celebration.",
-    description:
-      "We help you shortlist and book church-friendly ceremony spaces and reception halls that fit your guest list, budget, and traditions.",
-    includes: ["Venue shortlisting & visits", "Capacity and layout planning", "Contract and booking support", "Day-of venue coordination"],
-  },
-  {
-    slug: "catering",
-    label: "Catering",
-    image: "/wedding catering.webp",
-    tagline: "Traditional flavors, served with care.",
-    description:
-      "We coordinate caterers and menu plans around the preferences and arrangements shared by each couple and family.",
-    includes: ["Menu planning & tasting", "Menu coordination", "Service staff coordination", "Drinks and cake arrangements"],
-  },
-  {
-    slug: "decoration",
-    label: "Decoration",
-    image: "/Ahati-decor2.jpg",
-    tagline: "Details that turn a hall into your story.",
-    description:
-      "Floral design, stage styling, table settings, and lighting built around your chosen wedding style.",
-    includes: ["Concept & mood boards", "Stage and entrance design", "Floral and table styling", "Setup and teardown"],
-  },
-  {
-    slug: "photography",
-    label: "Photography",
-    image: "/Ahati-decor.webp",
-    tagline: "Every moment kept, beautifully.",
-    description:
-      "Professional photographers and videographers who capture the ceremony, the family, and the small moments in between.",
-    includes: ["Pre-wedding shoots", "Full-day coverage", "Edited photo albums", "Highlight film"],
-  },
-  {
-    slug: "transportation",
-    label: "Transportation",
-    image: "/wedding-car.jpg",
-    tagline: "Arrive in style, on time.",
-    description:
-      "Decorated bridal cars and guest transport planned around your ceremony timeline and photo stops.",
-    includes: ["Decorated bridal cars", "Family and guest shuttles", "Route and timing plan", "Experienced drivers"],
-  },
-  {
-    slug: "production",
-    label: "Production",
-    image: "/wedding-production.webp",
-    tagline: "Sound, light, and flow, handled.",
-    description:
-      "Sound systems, lighting, MCs, and run-of-show management so your program runs smoothly from start to finish.",
-    includes: ["Sound and lighting", "MC and program flow", "Live music and DJ", "On-site production crew"],
-  },
+  { slug: "budget-management", label: "Budget Management", image: "/Ahati-decor.jpg", tagline: "Keep wedding decisions connected to your budget.", description: "Ahati can help organize your wedding budget, priorities, and cost decisions as part of the agreed planning scope.", includes: ["Discuss budget and priorities", "Organize estimated costs", "Track planning decisions", "Coordinate budget considerations with suppliers"] },
+  { slug: "vendor-management", label: "Vendor Management", image: "/wedding-production.webp", tagline: "Bring suppliers into one coordinated plan.", description: "Ahati helps coordinate the vendors and service providers involved in your wedding, with responsibilities agreed before planning begins.", includes: ["Identify vendor needs", "Coordinate supplier communication", "Align vendor details with the timeline", "Support vendor coordination"] },
+  { slug: "wedding-timeline", label: "Wedding Timeline", image: "/Ahati-decor2.jpg", tagline: "Give every important moment its place.", description: "A wedding timeline helps couples, families, and service providers understand the sequence and timing of the celebration.", includes: ["Organize key milestones", "Prepare event-day schedule", "Coordinate timing with participants", "Review schedule changes"] },
+  { slug: "rehearsal-coordination", label: "Rehearsal Coordination", image: "/Ahati-decor.webp", tagline: "Prepare the people and program ahead of time.", description: "Ahati can help organize rehearsal arrangements and clarify the schedule and responsibilities before the wedding.", includes: ["Coordinate rehearsal schedule", "Communicate arrangements", "Help participants understand timing", "Review the wedding-day sequence"] },
+  { slug: "day-coordination", label: "Wedding Day Coordination", image: "/ahati_hero_image.png", tagline: "Keep the planned day moving with care.", description: "Wedding-day coordination focuses on the agreed schedule, supplier coordination, and helping the celebration move through its planned moments.", includes: ["Review the agreed plan", "Coordinate the timeline", "Communicate with vendors and participants", "Oversee the planned sequence"] },
+  { slug: "protocol", label: "Protocol & Participants", image: "/Ahati-decor2.jpg", tagline: "Help everyone understand their part.", description: "Ahati can help organize participant roles and wedding protocol details in consultation with the couple and families.", includes: ["Discuss participant roles", "Organize protocol details", "Coordinate communication", "Align roles with the event schedule"] },
+  { slug: "family-committee", label: "Family Committee Formation", image: "/wedding catering.webp", tagline: "Help families organize around shared responsibilities.", description: "Ahati supports the process of forming and organizing a family wedding committee, with responsibilities based on the family's needs.", includes: ["Discuss committee needs", "Help identify responsibilities", "Organize communication", "Connect committee tasks to the plan"] },
+  { slug: "pre-wedding-education", label: "Pre-Wedding Education", image: "/Ahati-decor.webp", tagline: "Make space for preparation before the celebration.", description: "Ahati offers pre-wedding education as part of its wedding support. Topics and arrangements should be confirmed directly with Ahati.", includes: ["Discuss preparation needs", "Confirm education topics", "Arrange agreed sessions", "Support couple and family preparation"] },
 ];

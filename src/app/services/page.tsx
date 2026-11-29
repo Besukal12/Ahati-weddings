@@ -1,125 +1,28 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Asterisk, Camera, CarFront, Clapperboard, ConciergeBell, Flower, Tent, type LucideIcon } from "lucide-react";
+import { ArrowRight, Asterisk, Check } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
-import { Counter } from "@/components/ui/Counter";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { SERVICES } from "@/lib/services";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Ethiopian Orthodox Wedding Planning Services | Ahati Weddings",
-  description:
-    "Explore Ahati Weddings' planning and coordination services for Ethiopian Orthodox Church weddings, including venues, catering, decor, photography, transport, and production.",
+  title: "Wedding Planning Packages | Ahati Weddings",
+  description: "Choose full wedding planning or wedding-day coordination for your Ethiopian Orthodox wedding. Ahati helps organize budgets, vendors, timelines, rehearsals, and people.",
   path: "/services",
 });
 
-const ICONS: Record<string, LucideIcon> = {
-  venues: Tent, catering: ConciergeBell, decoration: Flower,
-  photography: Camera, transportation: CarFront, production: Clapperboard,
-};
-
-const STEPS = [
-  { t: "Share your vision", d: "Tell us your date, guests, style, and traditions." },
-  { t: "Get your plan", d: "We build a clear plan and match trusted suppliers." },
-  { t: "We coordinate", d: "Timelines, bookings, and details handled for you." },
-  { t: "Celebrate", d: "Enjoy your day while our team runs everything." },
-];
-
-const STATS = [
-  { to: 6, s: "", l: "Service categories" },
-  { to: 40, s: "+", l: "Trusted vendors" },
-  { to: 120, s: "+", l: "Weddings supported" },
-  { to: 100, s: "%", l: "Faith-rooted care" },
+const PACKAGES = [
+  { title: "Full Wedding Planning", subtitle: "Support from preparation through the celebration", text: "For couples and families who want Ahati to guide and coordinate the wedding planning journey.", items: ["Budget management", "Vendor management and coordination", "Wedding timeline and planning", "Family committee formation", "Protocol and participant coordination", "Rehearsal and wedding-day coordination", "Pre-wedding education"] },
+  { title: "Wedding Day Coordination", subtitle: "Your plan, professionally coordinated", text: "For couples who have arranged the main details and need support bringing the schedule and people together on the day.", items: ["Review of the existing wedding plan", "Final timeline and run of show", "Vendor and participant coordination", "Rehearsal coordination, when agreed", "Wedding-day oversight", "On-site coordination"] },
 ];
 
 export default function ServicesPage() {
-  return (
-    <main>
-      <PageHero eyebrow="Our Services" bgWord="Services" line1="Everything for" line2="your big day" text="Planning and vendor coordination for Ethiopian Orthodox Church weddings, shaped around the traditions meaningful to each couple." />
-
-      <section className="bg-ivory py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto w-[90%] max-w-[1400px]">
-          <Reveal>
-            <div className="mb-10 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm md:text-base">
-              <Asterisk className="size-5 md:size-6" strokeWidth={3} />
-              <span>What we offer</span>
-            </div>
-          </Reveal>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s, i) => {
-              const Icon = ICONS[s.slug];
-              return (
-                <li key={s.slug}>
-                  <Reveal delay={(i % 3) * 120}>
-                    <SpotlightCard className="rounded-2xl">
-                      <Link href={`/services/${s.slug}`} className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-md outline-none ring-gold focus-visible:ring-2">
-                        <div className="relative aspect-[16/10] overflow-hidden bg-burgundy">
-                          <Image src={s.image} alt="" fill sizes="(max-width:640px) 90vw,(max-width:1024px) 45vw,30vw" className="object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1" />
-                          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-burgundy/80 to-transparent" />
-                          <span aria-hidden className="absolute left-4 top-3 font-heading text-6xl leading-none text-transparent [-webkit-text-stroke:1.5px_#D4AF37]">0{i + 1}</span>
-                          <span className="absolute bottom-4 right-4 flex size-12 items-center justify-center rounded-full bg-gold text-burgundy transition-transform duration-500 group-hover:rotate-[360deg]">
-                            <Icon size={22} />
-                          </span>
-                        </div>
-                        <div className="flex flex-1 flex-col p-6">
-                          <h2 className="font-heading text-3xl uppercase text-burgundy">{s.label}</h2>
-                          <p className="mt-2 flex-1 text-base font-medium leading-snug text-texts">{s.tagline}</p>
-                          <span className="mt-5 inline-flex items-center gap-2 font-bold text-burgundy transition-colors group-hover:text-gold">
-                            Learn more
-                            <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-2" />
-                          </span>
-                        </div>
-                      </Link>
-                    </SpotlightCard>
-                  </Reveal>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      {/* Stats */}
-      <section className="bg-gold-second py-12">
-        <ul className="mx-auto grid w-[90%] max-w-[1400px] grid-cols-2 gap-8 text-center lg:grid-cols-4">
-          {STATS.map((s) => (
-            <li key={s.l}>
-              <p className="font-heading text-5xl text-burgundy sm:text-6xl"><Counter to={s.to} suffix={s.s} /></p>
-              <p className="mt-1 text-sm font-bold uppercase tracking-wider text-burgundy/80">{s.l}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Process */}
-      <section className="relative overflow-hidden bg-burgundy py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto w-[90%] max-w-[1400px]">
-          <Reveal>
-            <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm md:text-base">
-              <Asterisk className="size-5 md:size-6" strokeWidth={3} /> <span>How it works</span>
-            </div>
-            <h2 className="font-heading text-[clamp(2.75rem,9vw,5.5rem)] uppercase leading-[0.92] text-ivory">
-              From idea to <span className="text-gold-second">I do</span>
-            </h2>
-          </Reveal>
-          <ol className="relative mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s, i) => (
-              <li key={s.t}>
-                <Reveal delay={i * 120} className="h-full">
-                  <div className="group h-full rounded-2xl border border-gold/30 p-6 transition-all duration-300 hover:-translate-y-2 hover:border-gold hover:bg-white/5">
-                    <span className="font-heading text-6xl text-gold-second transition-transform duration-300 group-hover:scale-110 inline-block">0{i + 1}</span>
-                    <h3 className="mt-3 text-2xl text-ivory">{s.t}</h3>
-                    <p className="mt-2 font-medium leading-snug text-ivory/80">{s.d}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-    </main>
-  );
+  return <main>
+    <PageHero eyebrow="Wedding Planning Packages" bgWord="Planning" line1="The right support" line2="for your wedding" text="Ahati offers two clear ways to support your Ethiopian Orthodox wedding: full planning or wedding-day coordination." />
+    <section className="bg-ivory py-16 sm:py-20 lg:py-24"><div className="mx-auto w-[90%] max-w-[1400px]">
+      <div className="mb-10 max-w-3xl"><div className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-gold"><Asterisk size={20} /> Choose your package</div><h2 className="font-heading text-[clamp(2.75rem,9vw,5rem)] uppercase leading-[.92] text-burgundy">Planning that fits<br />where you are</h2><p className="mt-5 text-base leading-relaxed text-texts sm:text-lg">Every wedding is different. Start with the level of support you need, then confirm the exact scope with Ahati during your consultation.</p></div>
+      <div className="grid gap-6 lg:grid-cols-2">{PACKAGES.map((p,i)=><article key={p.title} className={`rounded-3xl p-7 sm:p-10 ${i===0?"bg-burgundy text-ivory":"bg-white text-burgundy border border-burgundy/15"}`}><p className={`text-xs font-bold uppercase tracking-widest ${i===0?"text-gold-second":"text-gold"}`}>Package 0{i+1}</p><h3 className="mt-3 font-heading text-3xl uppercase sm:text-4xl">{p.title}</h3><p className={`mt-2 font-semibold ${i===0?"text-ivory/75":"text-burgundy/70"}`}>{p.subtitle}</p><p className={`mt-5 leading-relaxed ${i===0?"text-ivory/80":"text-texts"}`}>{p.text}</p><ul className="mt-6 grid gap-3 sm:grid-cols-2">{p.items.map(item=><li key={item} className="flex items-start gap-2 text-sm sm:text-base"><Check size={18} className={`mt-0.5 shrink-0 ${i===0?"text-gold-second":"text-gold"}`} />{item}</li>)}</ul><Link href={`/contact?service=${encodeURIComponent(p.title)}`} className={`mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 font-bold ${i===0?"bg-gold text-burgundy hover:bg-ivory":"bg-burgundy text-ivory hover:bg-burgundy/90"}`}>Ask about this package <ArrowRight size={18}/></Link></article>)}</div>
+    </div></section>
+    <section className="bg-burgundy py-16 sm:py-20"><div className="mx-auto w-[90%] max-w-[1200px]"><Reveal><p className="text-sm font-bold uppercase tracking-wider text-gold">Planning support</p><h2 className="mt-3 font-heading text-[clamp(2.5rem,8vw,4.5rem)] uppercase leading-[.92] text-ivory">The work behind<br />a thoughtful celebration</h2><p className="mt-5 max-w-2xl leading-relaxed text-ivory/75">Depending on your package and agreed scope, Ahati can help with budgeting, suppliers, timelines, rehearsals, protocol, family committee organization, pre-wedding education, and coordination on the day.</p></Reveal><div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-gold-second p-6 sm:p-8"><div><h3 className="font-heading text-2xl uppercase text-burgundy">Vendor management is part of the plan</h3><p className="mt-2 max-w-xl text-burgundy/75">Ahati coordinates vendor services to support the wedding as a whole. The vendor directory is a supporting resource, not the main service.</p></div><Link href="/vendors" className="inline-flex items-center gap-2 rounded-full bg-burgundy px-5 py-3 font-bold text-ivory">Vendor categories <ArrowRight size={18}/></Link></div></div></section>
+  </main>;
 }
