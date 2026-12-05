@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SOCIALS } from "./SocialIcons";
+import { CurrentYear } from "./CurrentYear";
 
 /* ---------- Content (edit text and links here) ---------- */
 const LINK_GROUPS = [
@@ -165,7 +166,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <p className="py-5 text-center text-xs text-ivory/80 sm:text-left sm:text-sm">
-          &copy; {new Date().getFullYear()} Ahati Weddings. All rights reserved.
+          &copy; <CurrentYear /> Ahati Weddings. All rights reserved.
         </p>
       </div>
     </footer>
