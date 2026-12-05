@@ -4,7 +4,7 @@ import { ArrowRight, Asterisk } from "lucide-react";
 
 const VENDORS = [
   {
-    label: "Music & DJ",
+    label: "Full Production",
     href: "/vendors?category=music",
     image: "/wedding-production.webp",
     alt: "DJ mixing on a console",
@@ -22,7 +22,7 @@ const VENDORS = [
     alt: "Bride having her makeup applied",
   },
   {
-    label: "Bridal Styling",
+    label: "Venues",
     href: "/vendors?category=styling",
     image: "/Ahati-decor.webp",
     alt: "Bride with curly hair and floral hairpiece",
