@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JournalPost } from "@/components/journal/JournalPost";
 import { POSTS } from "@/lib/posts";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 type JournalPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -53,5 +53,58 @@ export default async function JournalPostPage({
     )
     .slice(0, 3);
 
-  return <JournalPost post={post} relatedPosts={relatedPosts} />;
+  const articleUrl = `${SITE_URL}/journal/${post.slug}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${articleUrl}#article`,
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    mainEntityOfPage: articleUrl,
+    url: articleUrl,
+    image: new URL(post.image, `${SITE_URL}/`).toString(),
+    author: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon-logo.png`,
+      },
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Journal", item: `${SITE_URL}/journal` },
+      { "@type": "ListItem", position: 3, name: post.title, item: articleUrl },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <JournalPost post={post} relatedPosts={relatedPosts} />
+    </>
+  );
 }

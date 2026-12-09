@@ -141,10 +141,10 @@ export const POSTS: Post[] = [
   },
   {
     slug: "garden-wedding-in-addis",
-    title: "A Garden Wedding in Addis Ababa",
+    title: "Garden Wedding Planning in Addis Ababa",
     excerpt:
-      "Take a look inside Hana and Dawit's day, with white roses, green arches and a lot of dancing.",
-    category: "Real Weddings",
+      "Plan an outdoor garden wedding in Addis Ababa with a clear setup, guest flow, and weather backup.",
+    category: "Styles",
     date: "2026-09-30",
     readTime: "4 min read",
     image: "/Ahati-decor.webp",
@@ -152,7 +152,7 @@ export const POSTS: Post[] = [
       {
         heading: "A garden setting in Addis",
         paragraphs: [
-          "A garden celebration offers an open-air backdrop for a wedding day. For Hana and Dawit, the inspiration begins with a fresh palette of white roses and green arches, creating a clear visual direction for the event.",
+          "A garden celebration offers an open-air backdrop for a wedding day. A fresh palette and a clear seating and ceremony layout can help give the setting a cohesive visual direction.",
           "When planning an outdoor wedding, visit the space at the time of day your event will take place. Consider the light, guest flow, and where each part of the celebration will happen.",
         ],
       },

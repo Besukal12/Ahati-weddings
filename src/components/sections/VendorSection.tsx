@@ -61,10 +61,10 @@ export function VendorSection() {
           </Link>
         </div>
 
-        <h1 className="absolute text-right flex w-[92%] flex-col justify-end-safe whitespace-nowrap font-heading text-[clamp(3rem,20vw,15rem)] uppercase leading-none text-burgundy opacity-30 [-webkit-text-fill-color:transparent] [-webkit-text-stroke:2px_currentColor] md:opacity-40 md:[-webkit-text-stroke:3px_currentColor]">
+        <div aria-hidden className="absolute text-right flex w-[92%] flex-col justify-end-safe whitespace-nowrap font-heading text-[clamp(3rem,20vw,15rem)] uppercase leading-none text-burgundy opacity-30 [-webkit-text-fill-color:transparent] [-webkit-text-stroke:2px_currentColor] md:opacity-40 md:[-webkit-text-stroke:3px_currentColor]">
           <span>Wedding</span>
           <span>Planning</span>
-        </h1>
+        </div>
 
         {/* RIGHT: cards */}
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">

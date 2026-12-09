@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Asterisk, Check } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { SERVICES } from "@/lib/services";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -36,9 +36,48 @@ export default async function ServicePage({ params }: Params) {
   const s = SERVICES[idx];
   const prev = SERVICES[(idx - 1 + SERVICES.length) % SERVICES.length];
   const next = SERVICES[(idx + 1) % SERVICES.length];
+  const serviceUrl = `${SITE_URL}/services/${s.slug}`;
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${serviceUrl}#service`,
+    name: s.label,
+    description: s.description,
+    url: serviceUrl,
+    provider: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Addis Ababa",
+    },
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+      { "@type": "ListItem", position: 3, name: s.label, item: serviceUrl },
+    ],
+  };
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageHero eyebrow="Ahati Service" bgWord={s.label} line1={s.label} line2="by Ahati" text={s.tagline} />
 
       <section className="bg-ivory py-16 sm:py-20 lg:py-24">
@@ -47,7 +86,7 @@ export default async function ServicePage({ params }: Params) {
             <div className="relative">
               <div aria-hidden className="absolute -bottom-4 -right-4 size-full rounded-3xl border-2 border-gold" />
               <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-burgundy shadow-lg">
-                <Image src={s.image} alt={s.label} fill priority sizes="(max-width:1024px) 90vw,45vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src={s.image} alt={`${s.label} wedding planning service`} fill priority sizes="(max-width:1024px) 90vw,45vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="absolute -left-3 -top-3 flex size-24 items-center justify-center rounded-full bg-gold text-center font-heading text-sm uppercase leading-tight text-burgundy animate-floaty sm:-left-6 sm:-top-6 sm:size-28">
                 Ahati<br />Quality

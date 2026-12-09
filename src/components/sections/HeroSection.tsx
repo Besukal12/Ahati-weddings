@@ -30,6 +30,7 @@ export function HeroSection() {
             </div>
 
             <h1 className="font-display text-[clamp(3.5rem,16vw,6rem)] font-black uppercase leading-[0.85] text-gold-second md:text-[clamp(5rem,10vw,9rem)]">
+              <span className="sr-only">Ethiopian Orthodox Wedding Planning - </span>
               <span className="block">Ahati</span>
               <span className="mt-3 block -rotate-2 text-white">Weddings</span>
             </h1>

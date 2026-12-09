@@ -63,6 +63,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       url: `${SITE_URL}/icon-logo.png`,
     },
     description: SITE_DESCRIPTION,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Addis Ababa",
+      addressCountry: "ET",
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Addis Ababa",
+    },
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
   };
 
   return (
@@ -92,6 +113,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
           }}
         />
         {children}

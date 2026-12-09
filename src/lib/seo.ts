@@ -23,22 +23,25 @@ export function createPageMetadata({
   type = "website",
   noIndex = false,
 }: PageMetadataInput): Metadata {
+  const canonicalUrl = new URL(path, `${SITE_URL}/`).toString();
+  const imageUrl = new URL(image, `${SITE_URL}/`).toString();
+
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: canonicalUrl },
     openGraph: {
       title,
       description,
-      url: path,
+      url: canonicalUrl,
       type,
-      images: [{ url: image, alt: "Ahati Weddings" }],
+      images: [{ url: imageUrl, alt: "Ahati Weddings" }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      images: [imageUrl],
     },
     ...(noIndex ? { robots: { index: false, follow: true } } : {}),
   };

@@ -73,7 +73,7 @@ export function JournalPost({
           <div className="relative aspect-[16/9] max-h-[44rem] overflow-hidden rounded-2xl bg-burgundy sm:rounded-3xl">
             <Image
               src={post.image}
-              alt=""
+              alt={`${post.title} - Ahati Weddings journal`}
               fill
               priority
               sizes="(max-width: 768px) 90vw, 1400px"
