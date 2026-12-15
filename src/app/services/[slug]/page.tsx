@@ -5,10 +5,16 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Asterisk, Check } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
-import { SERVICES } from "@/lib/services";
+import { SERVICES as SERVICE_IMAGES } from "@/lib/services";
+import en from "@/messages/en.json";
 import { createPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
+
+const SERVICES = en.services.items.map((service) => ({
+  ...service,
+  image: SERVICE_IMAGES.find((item) => item.slug === service.slug)!.image,
+}));
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));

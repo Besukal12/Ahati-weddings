@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { POSTS } from "@/lib/posts";
+import { POSTS, POST_CATEGORIES } from "@/lib/posts";
 import { JournalHero } from "@/components/journal/JournalHero";
 import { JournalFeed } from "@/components/journal/JournalFeed";
 import { createPageMetadata } from "@/lib/seo";
@@ -15,7 +15,7 @@ export default function JournalPage() {
   return (
     <main>
       <JournalHero />
-      <JournalFeed posts={POSTS} />
+      <JournalFeed posts={POSTS} categories={POST_CATEGORIES} />
     </main>
   );
 }
