@@ -2,12 +2,14 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import {Link} from "@/i18n/navigation";
 import { ArrowUpRight, Heart, MapPin, Search, X } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { CATEGORIES, VENDORS } from "@/lib/vendors";
+import {CATEGORIES,VENDORS} from "@/lib/vendors";
+import {useTranslations} from "next-intl";
 
-export function VendorsGrid({ initial }: { initial: string }) {
+export function VendorsGrid({initial}:{initial:string}){
+  const t=useTranslations("vendors");
   const [cat, setCat] = useState(CATEGORIES.some((c) => c.id === initial) ? initial : "all");
   const [q, setQ] = useState("");
   const [saved, setSaved] = useState<string[]>([]);
@@ -35,12 +37,12 @@ export function VendorsGrid({ initial }: { initial: string }) {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search vendors..."
-            aria-label="Search vendors"
+            placeholder={t("search")}
+            aria-label={t("search")}
             className="w-full rounded-full border-2 border-burgundy/20 bg-white py-3 pl-12 pr-11 font-medium outline-none transition-colors focus:border-gold"
           />
           {q && (
-            <button onClick={() => setQ("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-burgundy hover:bg-gold/30">
+            <button onClick={() => setQ("")} aria-label={t("clear")} className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-burgundy hover:bg-gold/30">
               <X size={18} />
             </button>
           )}
@@ -53,11 +55,11 @@ export function VendorsGrid({ initial }: { initial: string }) {
             onlySaved ? "border-gold bg-gold text-burgundy" : "border-burgundy text-burgundy hover:border-gold"
           }`}
         >
-          <Heart size={18} className={saved.length ? "fill-current" : ""} /> Saved ({saved.length})
+          <Heart size={18} className={saved.length ? "fill-current" : ""} /> {t("saved",{count:saved.length})}
         </button>
       </div>
 
-      <div role="tablist" aria-label="Vendor categories" className="-mx-1 mb-10 flex gap-3 overflow-x-auto px-1 pb-2">
+      <div role="tablist" aria-label={t("tabLabel")} className="-mx-1 mb-10 flex gap-3 overflow-x-auto px-1 pb-2">
         {CATEGORIES.map((c) => (
           <button
             key={c.id}
@@ -68,7 +70,7 @@ export function VendorsGrid({ initial }: { initial: string }) {
               cat === c.id ? "scale-105 border-burgundy bg-burgundy text-ivory shadow-lg" : "border-burgundy text-burgundy hover:border-gold hover:bg-gold"
             }`}
           >
-            {c.label}
+            {t(c.key)}
             <span className={`rounded-full px-2 text-xs ${cat === c.id ? "bg-gold text-burgundy" : "bg-burgundy/10"}`}>{count(c.id)}</span>
           </button>
         ))}
@@ -76,8 +78,8 @@ export function VendorsGrid({ initial }: { initial: string }) {
 
       {list.length === 0 ? (
         <div className="animate-rise rounded-3xl bg-white p-12 text-center shadow-md">
-          <p className="font-heading text-3xl uppercase text-burgundy">No vendors found</p>
-          <p className="mt-2 font-medium text-texts">Try a different search or category.</p>
+          <p className="font-heading text-3xl uppercase text-burgundy">{t("noFound")}</p>
+          <p className="mt-2 font-medium text-texts">{t("tryAgain")}</p>
         </div>
       ) : (
         <ul key={`${cat}-${onlySaved}`} className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 lg:grid-cols-4">
@@ -90,14 +92,14 @@ export function VendorsGrid({ initial }: { initial: string }) {
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-burgundy/90 via-transparent to-transparent opacity-80" />
                     <button
                       onClick={() => toggle(v.name)}
-                      aria-label={saved.includes(v.name) ? `Unsave ${v.name}` : `Save ${v.name}`}
+                      aria-label={saved.includes(v.name)?t("unsave",{name:v.name}):t("save",{name:v.name})}
                       aria-pressed={saved.includes(v.name)}
                       className="absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full bg-white/90 text-burgundy transition-transform duration-200 hover:scale-110 active:scale-90"
                     >
                       <Heart size={20} className={saved.includes(v.name) ? "fill-gold text-gold" : ""} />
                     </button>
                     <span className="absolute bottom-3 left-3 rounded-full bg-gold px-3 py-1 text-xs font-bold text-burgundy">
-                      {CATEGORIES.find((c) => c.id === v.category)?.label}
+                      {t(v.category)}
                     </span>
                   </div>
                   <div className="p-5">
@@ -105,7 +107,7 @@ export function VendorsGrid({ initial }: { initial: string }) {
                     <p className="mt-1 flex items-center gap-1 text-sm font-semibold text-gold"><MapPin size={14} /> {v.location}</p>
                     <p className="mt-3 text-sm font-medium leading-snug text-texts sm:text-base">{v.about}</p>
                     <Link href={`/contact?vendor=${encodeURIComponent(v.name)}`} className="mt-4 inline-flex items-center gap-1 font-bold text-burgundy transition-colors hover:text-gold">
-                      Enquire <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      {t("enquire")} <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </Link>
                   </div>
                 </article>

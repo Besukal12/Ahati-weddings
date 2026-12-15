@@ -1,11 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
+import {Link} from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
-import type { Post } from "@/lib/posts";
+import type {Post} from "@/lib/posts";
+import {useLocale} from "next-intl";
 
 /* Fixed locale + UTC so server and browser always print the same date */
-export function formatDate(date: string) {
-  return new Date(date).toLocaleDateString("en-US", {
+export function formatDate(date:string,locale="en"){
+  return new Date(date).toLocaleDateString(locale==="am"?"am-ET-u-nu-latn-ca-gregory":"en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -13,7 +14,8 @@ export function formatDate(date: string) {
   });
 }
 
-export function PostCard({ post }: { post: Post }) {
+export function PostCard({post}:{post:Post}){
+  const locale=useLocale();
   return (
     <article className="group relative flex h-full flex-col">
       {/* Image */}
@@ -41,7 +43,7 @@ export function PostCard({ post }: { post: Post }) {
       {/* Text */}
       <div className="flex flex-1 flex-col pt-4">
         <p className="text-xs font-semibold uppercase tracking-wider text-texts">
-          {formatDate(post.date)} &bull; {post.readTime}
+          {formatDate(post.date,locale)} &bull; {post.readTime}
         </p>
 
         <h3 className="mt-2 font-heading text-2xl uppercase leading-tight text-burgundy transition-colors duration-300 group-hover:text-gold">

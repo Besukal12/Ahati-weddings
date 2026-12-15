@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import {useState} from "react";
+import {useTranslations} from "next-intl";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 
@@ -33,6 +34,7 @@ function Confetti() {
 }
 
 export function ContactForm({ defaultService = "", vendor = "" }: { defaultService?: string; vendor?: string }) {
+  const t = useTranslations("contact");
   const [sent, setSent] = useState(false);
   const [picked, setPicked] = useState<string[]>(defaultService ? [defaultService] : []);
   const [guests, setGuests] = useState(150);
@@ -42,10 +44,10 @@ export function ContactForm({ defaultService = "", vendor = "" }: { defaultServi
       <div role="status" className="animate-rise relative flex flex-col items-start gap-3 overflow-hidden rounded-3xl bg-white p-8 shadow-md sm:p-12">
         <Confetti />
         <CheckCircle2 className="size-14 text-gold" />
-        <h2 className="font-heading text-4xl uppercase text-burgundy">Form preview</h2>
-        <p className="text-lg font-medium text-texts">This form is currently a front-end preview. It does not send your details to Ahati.</p>
+        <h2 className="font-heading text-4xl uppercase text-burgundy">{t("previewTitle")}</h2>
+        <p className="text-lg font-medium text-texts">{t("previewText")}</p>
         <button onClick={() => setSent(false)} className="mt-2 font-bold text-burgundy underline decoration-gold underline-offset-4 hover:text-gold">
-          Send another request
+          {t("another")}
         </button>
       </div>
     );
@@ -61,14 +63,14 @@ export function ContactForm({ defaultService = "", vendor = "" }: { defaultServi
     >
       {vendor && (
         <p className="rounded-xl bg-gold/20 px-4 py-3 text-sm font-bold text-burgundy sm:col-span-2">
-          Enquiring about vendor: {vendor}
+          {t("vendor", {vendor})}
         </p>
       )}
       {[
-        { id: "name", label: "Full name", type: "text", req: true },
-        { id: "phone", label: "Phone", type: "tel", req: true },
-        { id: "email", label: "Email", type: "email", req: false },
-        { id: "date", label: "Wedding date", type: "date", req: false },
+        {id:"name",label:t("fullName"),type:"text",req:true},
+        {id:"phone",label:t("phone"),type:"tel",req:true},
+        {id:"email",label:t("email"),type:"email",req:false},
+        {id:"date",label:t("date"),type:"date",req:false},
       ].map((f) => (
         <div key={f.id} className="relative">
           <input id={f.id} name={f.id} type={f.type} required={f.req} placeholder=" " className={input} />
@@ -77,9 +79,9 @@ export function ContactForm({ defaultService = "", vendor = "" }: { defaultServi
       ))}
 
       <fieldset className="sm:col-span-2">
-        <legend className="mb-3 text-sm font-bold text-burgundy">Which package are you interested in?</legend>
+        <legend className="mb-3 text-sm font-bold text-burgundy">{t("packageQuestion")}</legend>
         <div className="flex flex-wrap gap-2">
-          {["Full Wedding Planning", "Wedding Day Coordination", "Vendor coordination", "Other planning support", "Not sure yet"].map((s) => {
+          {(t.raw("packages") as string[]).map((s) => {
             const on = picked.includes(s);
             return (
               <button
@@ -101,7 +103,7 @@ export function ContactForm({ defaultService = "", vendor = "" }: { defaultServi
 
       <div className="sm:col-span-2">
         <label htmlFor="guests" className="mb-2 flex items-center justify-between text-sm font-bold text-burgundy">
-          Expected guests <span className="rounded-full bg-gold px-3 py-0.5 font-heading text-lg">{guests}</span>
+          {t("guests")} <span className="rounded-full bg-gold px-3 py-0.5 font-heading text-lg">{guests}</span>
         </label>
         <input id="guests" name="guests" type="range" min={50} max={1500} step={25} value={guests} onChange={(e) => setGuests(+e.target.value)} className="w-full accent-[#D4AF37]" />
         <div className="flex justify-between text-xs font-semibold text-texts"><span>50</span><span>1500+</span></div>
@@ -109,11 +111,11 @@ export function ContactForm({ defaultService = "", vendor = "" }: { defaultServi
 
       <div className="relative sm:col-span-2">
         <textarea id="message" name="message" rows={5} placeholder=" " className={input} />
-        <label htmlFor="message" className={floatLabel}>Tell us about your wedding</label>
+        <label htmlFor="message" className={floatLabel}>{t("message")}</label>
       </div>
 
       <button type="submit" className="group inline-flex items-center justify-center gap-2 rounded-full bg-burgundy px-7 py-3.5 font-bold text-ivory transition-all hover:bg-gold hover:text-burgundy hover:shadow-lg active:scale-95 sm:col-span-2 sm:justify-self-start">
-        Preview request
+        {t("preview")}
         <ArrowRight size={20} className="transition-transform duration-300 group-hover:translate-x-1.5" />
       </button>
     </form>

@@ -1,23 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import {useState} from "react";
+import {useTranslations} from "next-intl";
 import { Plus, Search } from "lucide-react";
 
 type Faq = { q: string; a: string; c: string };
 
 export function FaqList({ faqs }: { faqs: Faq[] }) {
-  const cats = ["All", ...Array.from(new Set(faqs.map((f) => f.c)))];
-  const [cat, setCat] = useState("All");
+  const t=useTranslations("faqs");
+  const all=t("all");
+  const cats = [all, ...Array.from(new Set(faqs.map((f) => f.c)))];
+  const [cat, setCat] = useState(all);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(faqs[0]?.q ?? null);
 
-  const list = faqs.filter((f) => (cat === "All" || f.c === cat) && `${f.q} ${f.a}`.toLowerCase().includes(q.toLowerCase()));
+  const list = faqs.filter((f) => (cat === all || f.c === cat) && `${f.q} ${f.a}`.toLowerCase().includes(q.toLowerCase()));
 
   return (
     <div>
       <div className="relative">
         <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-burgundy/50" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search questions..." aria-label="Search questions" className="w-full rounded-full border-2 border-burgundy/20 bg-white py-3 pl-12 pr-4 font-medium outline-none transition-colors focus:border-gold" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("search")} aria-label={t("search")} className="w-full rounded-full border-2 border-burgundy/20 bg-white py-3 pl-12 pr-4 font-medium outline-none transition-colors focus:border-gold" />
       </div>
       <div className="-mx-1 mt-5 flex gap-3 overflow-x-auto px-1 pb-2">
         {cats.map((c) => (
@@ -48,7 +51,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
             </li>
           );
         })}
-        {list.length === 0 && <li className="rounded-2xl bg-white p-8 text-center font-heading text-2xl uppercase text-burgundy shadow-md">No matching questions</li>}
+        {list.length === 0 && <li className="rounded-2xl bg-white p-8 text-center font-heading text-2xl uppercase text-burgundy shadow-md">{t("noMatch")}</li>}
       </ul>
     </div>
   );

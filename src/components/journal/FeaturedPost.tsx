@@ -1,10 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
+import {Link} from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import type { Post } from "@/lib/posts";
-import { formatDate } from "./PostCard";
+import {formatDate} from "./PostCard";
+import {useTranslations,useLocale} from "next-intl";
 
-export function FeaturedPost({ post }: { post: Post }) {
+export function FeaturedPost({post}:{post:Post}){
+  const t=useTranslations("journal");const locale=useLocale();
   return (
     <article className="group grid overflow-hidden rounded-3xl bg-burgundy lg:grid-cols-2">
       {/* Image */}
@@ -28,7 +30,7 @@ export function FeaturedPost({ post }: { post: Post }) {
           {post.category}
           <span className="px-2 text-white/40">&bull;</span>
           <span className="text-white/70">
-            {formatDate(post.date)} &bull; {post.readTime}
+            {formatDate(post.date,locale)} &bull; {post.readTime}
           </span>
         </p>
 
@@ -44,7 +46,7 @@ export function FeaturedPost({ post }: { post: Post }) {
           href={`/journal/${post.slug}`}
           className="mt-7 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-burgundy transition-colors hover:bg-gold-second focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-second"
         >
-          Read Story
+          {t("readStory")}
           <ArrowRight
             size={18}
             className="transition-transform duration-300 group-hover:translate-x-1"

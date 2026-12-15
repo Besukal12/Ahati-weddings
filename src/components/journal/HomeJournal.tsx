@@ -1,9 +1,11 @@
-import Link from "next/link";
+import {Link} from "@/i18n/navigation";
 import { ArrowRight, Asterisk } from "lucide-react";
-import { POSTS } from "@/lib/posts";
+import {getTranslations} from "next-intl/server";
+import type {Post} from "@/lib/posts";
 import { PostCard } from "./PostCard";
 
-export function HomeJournal() {
+export async function HomeJournal(){
+  const t=await getTranslations("journal");const posts=t.raw("posts") as Post[];
   return (
     <section
       aria-labelledby="home-journal-heading"
@@ -14,20 +16,20 @@ export function HomeJournal() {
           <div>
             <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm md:text-base">
               <Asterisk className="size-5 md:size-6" strokeWidth={3} />
-              <span>The Ahati Journal</span>
+              <span>{t("eyebrow")}</span>
             </div>
             <h2
               id="home-journal-heading"
               className="font-heading text-[clamp(2.75rem,10vw,4rem)] uppercase leading-[0.95] text-burgundy"
             >
-              Ideas for your big day
+              {t("homeTitle")}
             </h2>
           </div>
           <Link
             href="/journal"
             className="group inline-flex w-fit items-center gap-2 font-bold text-burgundy transition-colors hover:text-gold"
           >
-            Explore the Journal
+            {t("explore")}
             <ArrowRight
               size={18}
               className="transition-transform duration-300 group-hover:translate-x-1.5"
@@ -36,7 +38,7 @@ export function HomeJournal() {
         </div>
 
         <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
-          {POSTS.slice(0, 3).map((post) => (
+          {posts.slice(0,3).map((post)=>(
             <li key={post.slug}>
               <PostCard post={post} />
             </li>

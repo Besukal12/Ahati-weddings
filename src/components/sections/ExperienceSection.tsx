@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import {Link} from "@/i18n/navigation";
+import {useTranslations} from "next-intl";
 import {
   ArrowRight,
   Asterisk,
@@ -10,13 +11,8 @@ import {
   MessagesSquare,
 } from "lucide-react";
 
-const STEPS = [
-  { title: "Inquire", text: "Share your vision", Icon: MessagesSquare },
-  { title: "Plan", text: "Get a custom proposal", Icon: CalendarDays },
-  { title: "Celebrate", text: "Enjoy your day", Icon: Heart },
-];
-
-export function ExperienceSection() {
+export function ExperienceSection(){
+  const t=useTranslations("home");const titles=t.raw("steps") as string[];const texts=t.raw("stepTexts") as string[];const icons=[MessagesSquare,CalendarDays,Heart];
   return (
     <section className="relative isolate overflow-hidden bg-burgundy">
       <div className="flex flex-col lg:flex-row lg:items-stretch">
@@ -27,24 +23,22 @@ export function ExperienceSection() {
             <div className="flex flex-col items-start xl:pr-10">
               <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm md:text-base">
                 <Asterisk className="size-5 md:size-6" strokeWidth={3} />
-                <span>The Ahati Experience</span>
+                <span>{t("experience")}</span>
               </div>
 
               <h2 className="font-heading text-[clamp(2.75rem,10vw,4rem)] uppercase leading-[0.95] text-ivory lg:text-[clamp(2.5rem,4vw,4.25rem)]">
-                From inquiry
-                <br />
-                to your big day
+                {t("experienceTitle")}
               </h2>
 
               <p className="mt-5 max-w-sm text-base font-medium leading-snug text-ivory/90 sm:text-lg">
-                A seamless and personalized journey, crafted just for you.
+                {t("experienceText")}
               </p>
 
               <Link
                 href="/about"
                 className="group mt-4 inline-flex items-center gap-2 font-bold text-ivory transition-colors hover:text-gold"
               >
-                Learn More
+                {t("learnMore")}
                 <ArrowRight
                   size={18}
                   className="transition-transform duration-300 group-hover:translate-x-1.5"
@@ -54,7 +48,7 @@ export function ExperienceSection() {
 
             {/* RIGHT: steps */}
             <ol className="flex flex-col gap-8 border-white/20 sm:flex-row sm:items-stretch sm:justify-between sm:gap-0 xl:border-l xl:pl-8">
-              {STEPS.map(({ title, text, Icon }, i) => (
+              {titles.map((title,i)=>{const Icon=icons[i];const text=texts[i];return (
                 <Fragment key={title}>
                   <li className="group flex-1 sm:px-4 xl:px-5">
                     <div className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-0">
@@ -72,7 +66,7 @@ export function ExperienceSection() {
                   </li>
 
                   {/* Divider with chevron (tablet and up) */}
-                  {i < STEPS.length - 1 && (
+                  {i < titles.length - 1 && (
                     <li
                       aria-hidden
                       className="relative hidden w-px self-stretch bg-white/20 sm:block"
@@ -83,7 +77,7 @@ export function ExperienceSection() {
                     </li>
                   )}
                 </Fragment>
-              ))}
+              );})}
             </ol>
           </div>
         </div>
@@ -93,7 +87,7 @@ export function ExperienceSection() {
           <div className="absolute inset-0 bg-neutral-700 [clip-path:polygon(0_14%,100%_0,100%_100%,0_100%)] lg:[clip-path:polygon(38%_0,100%_0,100%_100%,0_100%)]">
             <Image
               src="/Ahati-decor2.jpg"
-              alt="Smiling Ethiopian bride holding a traditional fan"
+              alt={t("experienceAlt")}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 28vw"

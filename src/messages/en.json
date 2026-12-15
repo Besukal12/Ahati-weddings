@@ -1,0 +1,848 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "gallery": "Gallery",
+    "vendors": "Vendors",
+    "journal": "Journal",
+    "about": "About",
+    "contact": "Contact",
+    "startPlanning": "Start Planning",
+    "language": "Change language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "currentEnglish": "English",
+    "currentAmharic": "አማርኛ",
+    "switchToAmharic": "Switch language to Amharic",
+    "switchToEnglish": "Switch language to English",
+    "mainNavigation": "Main"
+  },
+  "brand": {
+    "tagline": "Plan • Celebrate • Remember",
+    "logoAlt": "Ahati logo"
+  },
+  "footer": {
+    "planning": "Planning",
+    "packages": "Our Packages",
+    "areas": "Planning Areas",
+    "vendorCoordination": "Vendor Coordination",
+    "gallery": "Wedding Gallery",
+    "about": "About",
+    "story": "Our Story",
+    "faqs": "FAQs",
+    "contact": "Contact",
+    "talk": "Let's Talk",
+    "start": "Start planning",
+    "copyright": "All rights reserved.",
+    "footerNavigation": "Footer"
+  },
+  "home": {
+    "heroEyebrow": "Ethiopian Orthodox Wedding Planning",
+    "heroTitle": "Your story, beautifully celebrated.",
+    "heroText": "Full wedding planning and wedding-day coordination, thoughtfully arranged around your traditions.",
+    "servicesEyebrow": "What we do",
+    "servicesTitle": "A considered plan for every detail",
+    "servicesText": "From the first conversation to the final celebration, we help bring the people, details, and decisions together.",
+    "experience": "The Ahati Experience",
+    "steps": [
+      "Inquire",
+      "Plan",
+      "Celebrate"
+    ],
+    "stepTexts": [
+      "Share your vision",
+      "Get a custom proposal",
+      "Enjoy your day"
+    ],
+    "serviceEyebrow": "Ahati's packages",
+    "serviceTitle": "One wedding. The right support.",
+    "serviceIntro": "Choose the level of planning support that fits where you are in your wedding journey.",
+    "discussPackage": "Discuss this package",
+    "supportTitle": "What planning can include",
+    "supportIntro": "Depending on the package and your needs, Ahati can help organize these important parts of the wedding:",
+    "finalScope": "Final package inclusions are confirmed with Ahati during your consultation.",
+    "vendorCtaTitle": "Need a vendor as part of your plan?",
+    "vendorCtaText": "Vendor coordination supports the planning service. It is not the whole Ahati experience.",
+    "vendorCta": "Meet vendor categories",
+    "experienceTitle": "From inquiry to your big day",
+    "experienceText": "A seamless and personalized journey, crafted just for you.",
+    "learnMore": "Learn More",
+    "vendorEyebrow": "Vendor Coordination",
+    "vendorTitle": "The right people, aligned",
+    "vendorText": "Vendor management is one part of Ahati’s full planning service. We help bring suppliers into the wedding plan, timeline, and budget.",
+    "vendorExplore": "Explore Coordination",
+    "stylesEyebrow": "Find Your Style",
+    "stylesTitle": "Discover your wedding style",
+    "stylesText": "From traditional to modern, explore different themes and aesthetics.",
+    "stylesExplore": "Explore Styles",
+    "styleNames": [
+      "Traditional Elegance",
+      "Modern Luxury",
+      "Cultural Fusion"
+    ],
+    "heroBadge": "Ethiopian Orthodox Wedding Planning",
+    "screenReader": "Ethiopian Orthodox Wedding Planning",
+    "galleryCta": "Explore Gallery",
+    "experienceAlt": "Smiling Ethiopian bride holding a traditional fan",
+    "heroImageAlt": "Ahati wedding couple",
+    "vendorDecor": "Wedding Planning",
+    "homePackages": [
+      {
+        "name": "Full Wedding Planning",
+        "label": "From the first decisions to the celebration",
+        "description": "For couples and families who want Ahati to guide and manage the wedding planning journey as a whole.",
+        "includes": [
+          "Budget planning and management",
+          "Vendor selection and coordination",
+          "Wedding timeline and planning",
+          "Family committee organization",
+          "Protocol and participant coordination",
+          "Rehearsal and wedding-day coordination"
+        ]
+      },
+      {
+        "name": "Wedding Day Coordination",
+        "label": "You plan. Ahati coordinates.",
+        "description": "For couples who have planned their wedding and want a dedicated team to organize the schedule and oversee the day.",
+        "includes": [
+          "Review of your existing plan",
+          "Final wedding-day timeline",
+          "Vendor and participant coordination",
+          "Program and schedule oversight",
+          "On-the-day coordination",
+          "Calm support when plans change"
+        ]
+      }
+    ],
+    "supportAreas": [
+      "Budget management",
+      "Vendor management",
+      "Wedding timeline",
+      "Rehearsal coordination",
+      "Wedding-day coordination",
+      "Protocol and participant planning",
+      "Family committee formation",
+      "Pre-wedding education"
+    ],
+    "vendorCards": [
+      {
+        "label": "Full Production",
+        "alt": "DJ mixing on a console",
+        "href": "/vendors?category=music",
+        "image": "/wedding-production.webp"
+      },
+      {
+        "label": "Floral & Decor",
+        "alt": "Bouquet of white and peach roses on a table",
+        "href": "/vendors?category=floral",
+        "image": "/Ahati-decor.jpg"
+      },
+      {
+        "label": "Makeup & Beauty",
+        "alt": "Bride having her makeup applied",
+        "href": "/vendors?category=makeup",
+        "image": "/ahati_hero_image.png"
+      },
+      {
+        "label": "Venues",
+        "alt": "Bride with curly hair and floral hairpiece",
+        "href": "/vendors?category=styling",
+        "image": "/Ahati-decor.webp"
+      }
+    ],
+    "metaDescription": "Ahati Weddings offers full wedding planning and wedding-day coordination for Ethiopian Orthodox weddings, including support with budgets, vendors, timelines, rehearsals, and family coordination.",
+    "metaTitle": "Ahati Weddings | Ethiopian Orthodox Wedding Planning",
+    "cityName": "Addis Ababa"
+  },
+  "about": {
+    "eyebrow": "About Ahati",
+    "line1": "Ethiopian weddings",
+    "line2": "planned with purpose",
+    "heroText": "We help couples plan Ethiopian Orthodox Tewahedo Church weddings, bringing wedding preparation and vendor coordination together with respect for traditions meaningful to each couple and family.",
+    "purpose": "Our purpose",
+    "title": "More than a wedding day.",
+    "p1": "Ahati Weddings helps couples and families plan and coordinate Ethiopian Orthodox weddings. From early preparation to the wedding-day schedule, we bring the moving parts into one thoughtful plan.",
+    "p2": "We understand that a wedding involves two families, many people, meaningful traditions, and many decisions. Our role is to help make those decisions organized and the celebration feel considered.",
+    "explore": "Explore our packages",
+    "support": "How Ahati supports you",
+    "details": "The details behind a well-planned wedding",
+    "supportText": "Our planning work connects the practical details with the people and traditions that matter to you.",
+    "planningItems": [
+      {
+        "title": "Budget management",
+        "text": "Build a wedding budget around your priorities and keep spending decisions organized."
+      },
+      {
+        "title": "Vendor management",
+        "text": "Coordinate the suppliers, services, and details needed for your celebration."
+      },
+      {
+        "title": "Timeline & rehearsal",
+        "text": "Bring the schedule, preparation, and rehearsal into a clear plan."
+      },
+      {
+        "title": "People & protocol",
+        "text": "Help organize family committees and clarify roles for the wedding participants."
+      }
+    ],
+    "imageAlt": "Couple celebrating their wedding",
+    "imageCaption": "Thoughtful planning. Calm coordination.",
+    "bgWord": "About us",
+    "metaDescription": "Learn how Ahati Weddings supports couples planning Ethiopian Orthodox Church weddings through thoughtful preparation, vendor coordination, and respect for each couple's traditions.",
+    "metaTitle": "About Ahati Weddings | Ethiopian Orthodox Wedding Planning"
+  },
+  "contact": {
+    "eyebrow": "Contact Ahati",
+    "line1": "Start with",
+    "line2": "a conversation",
+    "heroText": "Share a little about your wedding and the kind of planning support you need.",
+    "title": "Tell us about your wedding",
+    "intro": "Choose the package you are considering, share your date and guest estimate, and describe the support you need. Ahati can confirm availability, details, and next steps with you.",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "email": "Email",
+    "date": "Wedding date",
+    "packageQuestion": "Which package are you interested in?",
+    "packages": [
+      "Full Wedding Planning",
+      "Wedding Day Coordination",
+      "Vendor coordination",
+      "Other planning support",
+      "Not sure yet"
+    ],
+    "guests": "Expected guests",
+    "message": "Tell us about your wedding",
+    "preview": "Preview request",
+    "previewTitle": "Form preview",
+    "previewText": "This form is currently a front-end preview. It does not send your details to Ahati.",
+    "another": "Send another request",
+    "vendor": "Enquiring about vendor: {vendor}",
+    "metaDescription": "Contact Ahati Weddings to discuss full wedding planning or wedding-day coordination for your Ethiopian Orthodox wedding.",
+    "metaTitle": "Contact Ahati Weddings | Ethiopian Orthodox Wedding Planning"
+  },
+  "faqs": {
+    "eyebrow": "FAQs",
+    "line1": "Before you",
+    "line2": "begin planning",
+    "heroText": "Clear answers about Ahati's planning and coordination services.",
+    "items": [
+      {
+        "category": "Packages",
+        "question": "What services does Ahati offer?",
+        "answer": "Ahati offers Full Wedding Planning and Wedding Day Coordination. The exact scope and inclusions are confirmed with you during consultation."
+      },
+      {
+        "category": "Packages",
+        "question": "What is the difference between the two packages?",
+        "answer": "Full Wedding Planning supports the planning journey from preparation through the celebration. Wedding Day Coordination is for couples who have planned most details and need help coordinating the schedule and people on the day."
+      },
+      {
+        "category": "Planning",
+        "question": "Can Ahati help manage our wedding budget?",
+        "answer": "Budget management is one of the planning areas Ahati can discuss and organize as part of your agreed service."
+      },
+      {
+        "category": "Planning",
+        "question": "Can Ahati coordinate vendors we already chose?",
+        "answer": "You can discuss your existing suppliers with Ahati. Vendor coordination and the responsibilities included will be agreed before work begins."
+      },
+      {
+        "category": "Traditions",
+        "question": "Do you coordinate Ethiopian Orthodox wedding traditions?",
+        "answer": "Ahati plans with respect for the traditions important to each couple and family. Please confirm church-specific requirements and ceremony practices with your church or clergy."
+      },
+      {
+        "category": "Getting started",
+        "question": "How do we get a quote?",
+        "answer": "Contact Ahati with your wedding date, approximate guest count, and the package you are considering. The team can discuss your needs and the service scope."
+      }
+    ],
+    "different": "Every wedding is different",
+    "differentText": "Talk with Ahati to confirm what your package will include.",
+    "contactAhati": "Contact Ahati",
+    "search": "Search questions...",
+    "all": "All",
+    "noMatch": "No matching questions",
+    "metaDescription": "Frequently asked questions about Ahati's wedding planning and coordination packages.",
+    "metaTitle": "Wedding Planning FAQs | Ahati Weddings"
+  },
+  "careers": {
+    "eyebrow": "Work with Ahati",
+    "line1": "Create meaningful",
+    "line2": "celebrations",
+    "heroText": "Interested in wedding planning, coordination, or creative collaboration? Introduce yourself to Ahati.",
+    "collaboration": "Professional collaboration",
+    "start": "Start a conversation",
+    "text": "Ahati is not publishing specific vacancies on this page. If you have relevant experience or would like to discuss a collaboration, contact the team with a short introduction and your area of work.",
+    "contact": "Contact Ahati",
+    "metaDescription": "Contact Ahati Weddings about professional collaboration in wedding planning and coordination.",
+    "metaTitle": "Work with Ahati Weddings"
+  },
+  "gallery": {
+    "eyebrow": "Ahati Portfolio",
+    "line1": "Wedding",
+    "line2": "Moments",
+    "heroText": "Explore wedding photography and films celebrating the details, traditions, and people that make each day special.",
+    "photos": [
+      {
+        "src": "/Ahati-decor2.jpg",
+        "alt": "Ethiopian bride holding a traditional fan",
+        "title": "Traditional celebration",
+        "category": "Traditions"
+      },
+      {
+        "src": "/Ahati-decor.jpg",
+        "alt": "White and peach flowers arranged for a wedding",
+        "title": "Wedding details",
+        "category": "Details"
+      },
+      {
+        "src": "/ahati_hero_image.png",
+        "alt": "Couple celebrating their Ethiopian wedding",
+        "title": "The happy couple",
+        "category": "Celebrations"
+      },
+      {
+        "src": "/Ahati-decor.webp",
+        "alt": "Bride wearing a floral hairpiece",
+        "title": "Bridal style",
+        "category": "Style"
+      },
+      {
+        "src": "/wedding catering.webp",
+        "alt": "Wedding catering prepared for a celebration",
+        "title": "A table for celebrating",
+        "category": "Catering"
+      },
+      {
+        "src": "/wedding-production.webp",
+        "alt": "Wedding event production setup",
+        "title": "The celebration in motion",
+        "category": "Production"
+      },
+      {
+        "src": "/wedding-car.jpg",
+        "alt": "Wedding car prepared for the couple",
+        "title": "The finishing touches",
+        "category": "Details"
+      }
+    ],
+    "title": "The celebrations we bring together",
+    "text": "A closer look at wedding days, thoughtful details, and the moments in between.",
+    "emptyPhotos": "Photos are on the way",
+    "emptyPhotosText": "This space is ready for Ahati wedding photography. Portfolio images will be added here.",
+    "videos": [
+      {
+        "title": "Ahati Wedding Film 01",
+        "url": "https://youtu.be/oOAUjB5Q5fE"
+      },
+      {
+        "title": "Ahati Wedding Film 02",
+        "url": "https://youtu.be/hChD8vmsGDE"
+      }
+    ],
+    "moments": "Moments in motion",
+    "emptyVideos": "Films coming soon",
+    "emptyVideosText": "YouTube and Vimeo wedding films will have a dedicated space here alongside the photo gallery.",
+    "invalidVideo": "This video needs a valid YouTube or Vimeo URL.",
+    "start": "Start planning",
+    "bgWord": "Portfolio",
+    "metaDescription": "View wedding photographs and films featuring the details, people, and celebrations shared in the Ahati Weddings gallery.",
+    "metaTitle": "Ethiopian Wedding Gallery | Ahati Weddings"
+  },
+  "services": {
+    "eyebrow": "Wedding Planning Packages",
+    "line1": "The right support",
+    "line2": "for your wedding",
+    "heroText": "Ahati offers two clear ways to support your Ethiopian Orthodox wedding: full planning or wedding-day coordination.",
+    "choose": "Choose your package",
+    "title": "Planning that fits where you are",
+    "intro": "Every wedding is different. Start with the level of support you need, then confirm the exact scope with Ahati during your consultation.",
+    "package": "Package {number}",
+    "ask": "Ask about this package",
+    "support": "Planning support",
+    "work": "The work behind a thoughtful celebration",
+    "scope": "Depending on your package and agreed scope, Ahati can help with budgeting, suppliers, timelines, rehearsals, protocol, family committee organization, pre-wedding education, and coordination on the day.",
+    "vendorTitle": "Vendor management is part of the plan",
+    "vendorText": "Ahati coordinates vendor services to support the wedding as a whole. The vendor directory is a supporting resource, not the main service.",
+    "vendorCategories": "Vendor categories",
+    "packages": [
+      {
+        "title": "Full Wedding Planning",
+        "subtitle": "Support from preparation through the celebration",
+        "text": "For couples and families who want Ahati to guide and coordinate the wedding planning journey.",
+        "items": [
+          "Budget management",
+          "Vendor management and coordination",
+          "Wedding timeline and planning",
+          "Family committee formation",
+          "Protocol and participant coordination",
+          "Rehearsal and wedding-day coordination",
+          "Pre-wedding education"
+        ]
+      },
+      {
+        "title": "Wedding Day Coordination",
+        "subtitle": "Your plan, professionally coordinated",
+        "text": "For couples who have arranged the main details and need support bringing the schedule and people together on the day.",
+        "items": [
+          "Review of the existing wedding plan",
+          "Final timeline and run of show",
+          "Vendor and participant coordination",
+          "Rehearsal coordination, when agreed",
+          "Wedding-day oversight",
+          "On-site coordination"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "slug": "budget-management",
+        "label": "Budget Management",
+        "tagline": "Keep wedding decisions connected to your budget.",
+        "description": "Ahati can help organize your wedding budget, priorities, and cost decisions as part of the agreed planning scope.",
+        "includes": [
+          "Discuss budget and priorities",
+          "Organize estimated costs",
+          "Track planning decisions",
+          "Coordinate budget considerations with suppliers"
+        ]
+      },
+      {
+        "slug": "vendor-management",
+        "label": "Vendor Management",
+        "tagline": "Bring suppliers into one coordinated plan.",
+        "description": "Ahati helps coordinate the vendors and service providers involved in your wedding, with responsibilities agreed before planning begins.",
+        "includes": [
+          "Identify vendor needs",
+          "Coordinate supplier communication",
+          "Align vendor details with the timeline",
+          "Support vendor coordination"
+        ]
+      },
+      {
+        "slug": "wedding-timeline",
+        "label": "Wedding Timeline",
+        "tagline": "Give every important moment its place.",
+        "description": "A wedding timeline helps couples, families, and service providers understand the sequence and timing of the celebration.",
+        "includes": [
+          "Organize key milestones",
+          "Prepare event-day schedule",
+          "Coordinate timing with participants",
+          "Review schedule changes"
+        ]
+      },
+      {
+        "slug": "rehearsal-coordination",
+        "label": "Rehearsal Coordination",
+        "tagline": "Prepare the people and program ahead of time.",
+        "description": "Ahati can help organize rehearsal arrangements and clarify the schedule and responsibilities before the wedding.",
+        "includes": [
+          "Coordinate rehearsal schedule",
+          "Communicate arrangements",
+          "Help participants understand timing",
+          "Review the wedding-day sequence"
+        ]
+      },
+      {
+        "slug": "day-coordination",
+        "label": "Wedding Day Coordination",
+        "tagline": "Keep the planned day moving with care.",
+        "description": "Wedding-day coordination focuses on the agreed schedule, supplier coordination, and helping the celebration move through its planned moments.",
+        "includes": [
+          "Review the agreed plan",
+          "Coordinate the timeline",
+          "Communicate with vendors and participants",
+          "Oversee the planned sequence"
+        ]
+      },
+      {
+        "slug": "protocol",
+        "label": "Protocol & Participants",
+        "tagline": "Help everyone understand their part.",
+        "description": "Ahati can help organize participant roles and wedding protocol details in consultation with the couple and families.",
+        "includes": [
+          "Discuss participant roles",
+          "Organize protocol details",
+          "Coordinate communication",
+          "Align roles with the event schedule"
+        ]
+      },
+      {
+        "slug": "family-committee",
+        "label": "Family Committee Formation",
+        "tagline": "Help families organize around shared responsibilities.",
+        "description": "Ahati supports the process of forming and organizing a family wedding committee, with responsibilities based on the family's needs.",
+        "includes": [
+          "Discuss committee needs",
+          "Help identify responsibilities",
+          "Organize communication",
+          "Connect committee tasks to the plan"
+        ]
+      },
+      {
+        "slug": "pre-wedding-education",
+        "label": "Pre-Wedding Education",
+        "tagline": "Make space for preparation before the celebration.",
+        "description": "Ahati offers pre-wedding education as part of its wedding support. Topics and arrangements should be confirmed directly with Ahati.",
+        "includes": [
+          "Discuss preparation needs",
+          "Confirm education topics",
+          "Arrange agreed sessions",
+          "Support couple and family preparation"
+        ]
+      }
+    ],
+    "metaDescription": "Choose full wedding planning or wedding-day coordination for your Ethiopian Orthodox wedding. Ahati helps organize budgets, vendors, timelines, rehearsals, and people.",
+    "metaTitle": "Wedding Planning Packages | Ahati Weddings",
+    "serviceMetaTitle": "{label} for Ethiopian Orthodox Weddings | Ahati Weddings",
+    "detailEyebrow": "Ahati Service",
+    "detailBy": "by Ahati",
+    "whatIncluded": "What's included",
+    "discussArea": "Discuss this planning area",
+    "quality": "Quality",
+    "previous": "Previous",
+    "next": "Next",
+    "homeCrumb": "Home",
+    "servicesCrumb": "Services",
+    "detailImageAlt": "{label} wedding planning service",
+    "notFoundMetaTitle": "Service Not Found | Ahati Weddings",
+    "cityName": "Addis Ababa"
+  },
+  "journal": {
+    "eyebrow": "The Ahati Journal",
+    "line1": "Stories &",
+    "line2": "Inspiration",
+    "heroText": "Wedding traditions, style guides and real celebrations to help you plan a day you will never forget.",
+    "featured": "Featured story",
+    "read": "Read story",
+    "readTime": "{time} read",
+    "more": "More Journal Stories",
+    "contents": "In this story",
+    "keep": "Keep exploring",
+    "moreStories": "More stories for you",
+    "start": "Start planning",
+    "all": "All stories",
+    "categories": [
+      "All",
+      "Traditions",
+      "Styles",
+      "Planning",
+      "Real Weddings",
+      "Vendors"
+    ],
+    "posts": [
+      {
+        "slug": "guide-to-ethiopian-wedding-traditions",
+        "title": "A Complete Guide to Ethiopian Wedding Traditions",
+        "excerpt": "From the Telosh to the Melse, here is what each ceremony means and how to include it in your big day.",
+        "category": "Traditions",
+        "date": "2026-11-10",
+        "readTime": "8 min read",
+        "image": "/Ahati-decor2.jpg",
+        "sections": [
+          {
+            "heading": "Begin with your families",
+            "paragraphs": [
+              "Ethiopian wedding celebrations can bring together ceremonies and customs that are meaningful to each couple and their families. The details vary across communities and households, so start by talking with the people whose traditions you want to honor.",
+              "Ask what each moment means to them, who should take part, and what needs to happen before guests arrive. These conversations help turn a long list of customs into a plan that feels personal and considered."
+            ]
+          },
+          {
+            "heading": "Plan the flow of the day",
+            "paragraphs": [
+              "Once you understand which traditions are important, map them alongside the practical parts of the celebration. Give each ceremony a place in the schedule and allow enough time for guests to move between spaces, change attire, or take a break.",
+              "If your plans include moments such as a Telosh or Melse, confirm the timing and arrangements with your families. Their guidance is the best way to reflect the customs that are right for your celebration."
+            ]
+          },
+          {
+            "heading": "Make the details clear",
+            "paragraphs": [
+              "Share the schedule with your planner, venue, and vendors so everyone understands when and where each part happens. A simple program can also help guests follow the celebration, especially when it includes several ceremonies.",
+              "Traditions are not one-size-fits-all. Keep the elements that matter to you, make space for both families, and let the day reflect your own story."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "choosing-your-wedding-style",
+        "title": "Traditional, Modern or Fusion: Choosing Your Style",
+        "excerpt": "Three styles, three moods. Learn how to pick the theme that feels most like the two of you.",
+        "category": "Styles",
+        "date": "2026-10-28",
+        "readTime": "5 min read",
+        "image": "/Ahati-decor.jpg",
+        "sections": [
+          {
+            "heading": "Traditional elegance",
+            "paragraphs": [
+              "A traditional direction can bring cultural details, formal attire, and family customs to the center of the celebration. Start by choosing the traditions and visual details that feel most meaningful to you rather than trying to include everything."
+            ]
+          },
+          {
+            "heading": "Modern luxury",
+            "paragraphs": [
+              "A modern look often relies on a clear palette, considered materials, and a few strong design choices. Focus on the atmosphere you want guests to experience, then carry that direction through the venue, decor, stationery, and attire."
+            ]
+          },
+          {
+            "heading": "Cultural fusion",
+            "paragraphs": [
+              "A fusion celebration can combine customs and contemporary elements in a way that feels cohesive. Choose a few shared colors or design details to connect different parts of the day, and plan transitions so each moment feels intentional."
+            ],
+            "bullets": [
+              "Collect inspiration from both partners and families.",
+              "Choose a practical budget before confirming design details.",
+              "Share the same style references with every vendor."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "wedding-planning-timeline",
+        "title": "Your 12-Month Wedding Planning Timeline",
+        "excerpt": "A simple month-by-month checklist so nothing gets missed, from the first call to the last dance.",
+        "category": "Planning",
+        "date": "2026-10-15",
+        "readTime": "6 min read",
+        "image": "/wedding catering.webp",
+        "sections": [
+          {
+            "heading": "12 to 9 months out",
+            "paragraphs": [
+              "Set a working budget, discuss your guest list, and decide on the kind of celebration you want. Research venues and the availability of the services that matter most before settling on a date."
+            ],
+            "bullets": [
+              "Agree on priorities and a comfortable budget range.",
+              "Explore venues and confirm your date.",
+              "Start conversations with key vendors."
+            ]
+          },
+          {
+            "heading": "8 to 5 months out",
+            "paragraphs": [
+              "With the main plans in place, build the look and schedule of the day. Confirm the services you need and make sure your vendors have the latest details about the venue, guest count, and timing."
+            ],
+            "bullets": [
+              "Confirm catering, decor, photography, and production plans.",
+              "Choose attire and coordinate fittings.",
+              "Draft the event schedule and guest communications."
+            ]
+          },
+          {
+            "heading": "4 months to the wedding",
+            "paragraphs": [
+              "Use the final months to confirm logistics rather than introduce major changes. Review arrangements with your vendors, share a final timeline, and make sure someone you trust knows who to contact on the day."
+            ],
+            "bullets": [
+              "Confirm final numbers and vendor arrival times.",
+              "Review the ceremony and reception schedule.",
+              "Prepare payments, contact details, and a day-of checklist."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "garden-wedding-in-addis",
+        "title": "Garden Wedding Planning in Addis Ababa",
+        "excerpt": "Plan an outdoor garden wedding in Addis Ababa with a clear setup, guest flow, and weather backup.",
+        "category": "Styles",
+        "date": "2026-09-30",
+        "readTime": "4 min read",
+        "image": "/Ahati-decor.webp",
+        "sections": [
+          {
+            "heading": "A garden setting in Addis",
+            "paragraphs": [
+              "A garden celebration offers an open-air backdrop for a wedding day. A fresh palette and a clear seating and ceremony layout can help give the setting a cohesive visual direction.",
+              "When planning an outdoor wedding, visit the space at the time of day your event will take place. Consider the light, guest flow, and where each part of the celebration will happen."
+            ]
+          },
+          {
+            "heading": "Bring the design together",
+            "paragraphs": [
+              "Choose a small group of colors and repeat them through the ceremony and reception. Floral arrangements, table details, and the ceremony backdrop can each contribute without competing for attention.",
+              "Ask your venue and decor team how the setup can adapt to weather or changing light. A backup plan helps protect the schedule and keeps guests comfortable."
+            ]
+          },
+          {
+            "heading": "Plan for the guest experience",
+            "paragraphs": [
+              "Think about seating, shade, pathways, and access between spaces. Coordinate catering, photography, and music around the event timeline so vendors can work smoothly while guests enjoy the celebration."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "how-to-choose-a-photographer",
+        "title": "How to Choose the Right Wedding Photographer",
+        "excerpt": "The questions to ask, the red flags to avoid and how to read a portfolio like a pro.",
+        "category": "Vendors",
+        "date": "2026-09-12",
+        "readTime": "5 min read",
+        "image": "/wedding-production.webp",
+        "sections": [
+          {
+            "heading": "Look beyond the highlight reel",
+            "paragraphs": [
+              "A portfolio shows how a photographer handles different lighting, settings, and moments. Look through complete galleries when possible, not only a selection of favorite images, to understand how they document a full event."
+            ],
+            "bullets": [
+              "Review indoor and outdoor celebrations.",
+              "Look for consistent color and image quality.",
+              "Notice how candid moments and family portraits are handled."
+            ]
+          },
+          {
+            "heading": "Ask about the service",
+            "paragraphs": [
+              "Before booking, discuss coverage hours, the number of photographers, delivery timing, and how the finished images will be shared. Make sure the agreement explains what is included and how additional requests are handled."
+            ]
+          },
+          {
+            "heading": "Check that the fit is right",
+            "paragraphs": [
+              "Your photographer will be close by throughout important moments. Talk through your schedule, family priorities, and any traditions you want documented, then choose someone whose communication style makes you comfortable."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "traditional-dress-ideas",
+        "title": "Habesha Kemis: Dress Ideas for the Modern Bride",
+        "excerpt": "Embroidery, fabrics and fits that keep the tradition while still feeling fresh and personal.",
+        "category": "Styles",
+        "date": "2026-08-25",
+        "readTime": "4 min read",
+        "image": "/ahati_hero_image.png",
+        "sections": [
+          {
+            "heading": "Start with the look and feel",
+            "paragraphs": [
+              "Habesha kemis designs range from understated to richly detailed. Gather references for embroidery, color, neckline, and sleeve shape, then discuss which elements work together and suit the celebration you have planned."
+            ]
+          },
+          {
+            "heading": "Choose materials with the occasion in mind",
+            "paragraphs": [
+              "Consider how the fabric looks in natural and evening light, how it moves, and how comfortable it will feel over several hours. If you are coordinating outfits with a partner or wedding party, agree on a palette before ordering."
+            ]
+          },
+          {
+            "heading": "Leave time for fittings",
+            "paragraphs": [
+              "Work with your designer or tailor on a timeline that allows for measurements, fittings, and small adjustments. Bring your shoes and accessories to a fitting so the final length and proportions can be checked together."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "catering-menu-ideas",
+        "title": "Building a Wedding Menu Your Guests Will Remember",
+        "excerpt": "Balance traditional dishes and modern plates, and plan portions without waste.",
+        "category": "Planning",
+        "date": "2026-08-08",
+        "readTime": "6 min read",
+        "image": "/wedding-car.jpg",
+        "sections": [
+          {
+            "heading": "Build a menu around your guests",
+            "paragraphs": [
+              "Think about the style of the celebration, the time of day, and the guests you are welcoming. A menu can include familiar favorites alongside new choices, with options that account for dietary needs.",
+              "Ask your caterer how dishes will be served and how the menu fits the schedule. The service style affects timing, seating, and the overall flow of the reception."
+            ]
+          },
+          {
+            "heading": "Taste, discuss, and confirm",
+            "paragraphs": [
+              "A tasting is a chance to discuss flavor, presentation, and portion expectations with your caterer. Share your guest estimate and ask how the team plans for dietary restrictions and changes in attendance."
+            ],
+            "bullets": [
+              "Confirm menu selections and serving style in writing.",
+              "Provide clear notes on allergies and dietary requirements.",
+              "Coordinate meal service with speeches, dancing, and other events."
+            ]
+          },
+          {
+            "heading": "Make the experience memorable",
+            "paragraphs": [
+              "A well-planned menu supports the celebration rather than interrupting it. Keep communication open with your catering team as the guest count and schedule are finalized, and share one updated plan with everyone involved."
+            ]
+          }
+        ]
+      }
+    ],
+    "empty": "No stories in this category yet. Check back soon.",
+    "loadMore": "Load More Stories",
+    "featuredLabel": "Featured",
+    "readStory": "Read Story",
+    "back": "Back to Journal",
+    "from": "From the Ahati Journal",
+    "ctaEyebrow": "Ready when you are",
+    "ctaTitle": "Let’s plan your big day together",
+    "homeTitle": "Ideas for your big day",
+    "explore": "Explore the Journal",
+    "bgWord": "Journal",
+    "metaDescription": "Read wedding planning ideas and stories about Ethiopian celebrations, styles, vendors, and traditions from Ahati Weddings.",
+    "article": "Article",
+    "articleContents": "Article contents",
+    "imageAlt": "{title} - Ahati Weddings journal",
+    "metaTitle": "Ethiopian Wedding Planning Journal | Ahati Weddings",
+    "articleMetaTitle": "{title} | Ahati Weddings",
+    "homeCrumb": "Home",
+    "journalCrumb": "Journal",
+    "notFoundMetaTitle": "Story Not Found | Ahati Weddings"
+  },
+  "vendors": {
+    "eyebrow": "Vendor Directory",
+    "line1": "The right people",
+    "line2": "for every detail",
+    "heroText": "Explore the service categories that can support your wedding. Vendor profiles will be added after verification.",
+    "all": "All",
+    "music": "Music & DJ",
+    "floral": "Floral & Decor",
+    "makeup": "Makeup & Beauty",
+    "styling": "Bridal Styling",
+    "empty": "Vendor profiles are coming soon",
+    "emptyText": "Ahati only publishes vendor profiles after details and availability have been confirmed.",
+    "pageEyebrow": "Vendor Coordination",
+    "pageLine1": "The right people",
+    "pageLine2": "in one plan",
+    "pageHero": "Ahati helps coordinate wedding suppliers as one part of a carefully organized celebration.",
+    "how": "How vendor coordination works",
+    "title": "Suppliers coordinated around your wedding",
+    "intro": "Vendor needs depend on your ceremony, guest count, priorities, and budget. Ahati can help discuss suitable supplier categories and coordinate them within your agreed planning package.",
+    "areas": [
+      {
+        "title": "Music & entertainment",
+        "detail": "Music, DJs, and entertainment arranged around your program."
+      },
+      {
+        "title": "Floral & decor",
+        "detail": "Decor and styling coordinated with your wedding vision."
+      },
+      {
+        "title": "Beauty services",
+        "detail": "Makeup and beauty support for the wedding party."
+      },
+      {
+        "title": "Bridal styling",
+        "detail": "Bridal attire and styling support for your celebration."
+      }
+    ],
+    "ctaTitle": "Looking for vendor recommendations?",
+    "ctaText": "Contact Ahati with your wedding date and requirements. A current vendor shortlist can be discussed directly; this page does not publish unverified vendor profiles.",
+    "cta": "Discuss your vendors",
+    "search": "Search vendors...",
+    "saved": "Saved ({count})",
+    "clear": "Clear search",
+    "tabLabel": "Vendor categories",
+    "noFound": "No vendors found",
+    "tryAgain": "Try a different search or category.",
+    "enquire": "Enquire",
+    "save": "Save {name}",
+    "unsave": "Unsave {name}",
+    "metaDescription": "Learn how Ahati coordinates wedding vendors as part of full wedding planning and wedding-day coordination.",
+    "metaTitle": "Vendor Coordination | Ahati Weddings"
+  }
+}

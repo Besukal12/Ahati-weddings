@@ -1,23 +1,28 @@
 import type { MetadataRoute } from "next";
-import { POSTS } from "@/lib/posts";
-import { SERVICES } from "@/lib/services";
+import en from "@/messages/en.json";
 import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const publicPaths = [
     "/",
     "/services",
-    ...SERVICES.map((service) => `/services/${service.slug}`),
+    ...(en.services.items as {slug:string}[]).map((service) => `/services/${service.slug}`),
     "/vendors",
     "/about",
     "/gallery",
     "/faqs",
     "/contact",
     "/journal",
-    ...POSTS.map((post) => `/journal/${post.slug}`),
+    ...(en.journal.posts as {slug:string}[]).map((post) => `/journal/${post.slug}`),
   ];
 
-  return publicPaths.map((path) => ({
-    url: new URL(path, SITE_URL).toString(),
-  }));
+  return publicPaths.flatMap((path) => {
+    const enUrl=new URL(path,SITE_URL).toString();
+    const amPath=`/am${path === "/" ? "" : path}`;
+    const amUrl=new URL(amPath,SITE_URL).toString();
+    return [
+      {url:enUrl,alternates:{languages:{en:enUrl,am:amUrl}}},
+      {url:amUrl,alternates:{languages:{en:enUrl,am:amUrl}}}
+    ];
+  });
 }

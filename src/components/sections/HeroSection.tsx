@@ -1,9 +1,13 @@
-import Link from "next/link";
+import {Link} from "@/i18n/navigation";
 import Image from "next/image";
 import { ArrowRight, Asterisk, Images } from "lucide-react";
-import { BackgroundDecor } from "./HeroBackgroundDecor";
+import {BackgroundDecor} from "./HeroBackgroundDecor";
+import {useTranslations} from "next-intl";
 
 export function HeroSection() {
+  const t=useTranslations("home");
+  const nav=useTranslations("nav");
+  const brand=useTranslations("brand");
   return (
     <>
       <BackgroundDecor />
@@ -22,23 +26,17 @@ export function HeroSection() {
                 className="size-5 text-gold md:size-6"
                 strokeWidth={3}
               />
-              <span>Plan</span>
-              <span aria-hidden>&bull;</span>
-              <span>Celebrate</span>
-              <span aria-hidden>&bull;</span>
-              <span>Remember</span>
+              {brand("tagline")}
             </div>
 
             <h1 className="font-display text-[clamp(3.5rem,16vw,6rem)] font-black uppercase leading-[0.85] text-gold-second md:text-[clamp(5rem,10vw,9rem)]">
-              <span className="sr-only">Ethiopian Orthodox Wedding Planning - </span>
+              <span className="sr-only">{t("screenReader")} - </span>
               <span className="block">Ahati</span>
               <span className="mt-3 block -rotate-2 text-white">Weddings</span>
             </h1>
 
             <p className="mt-5 text-lg font-semibold leading-snug text-white sm:text-xl md:mt-6 md:text-2xl">
-              Full wedding planning and wedding-day coordination,
-              <br />
-              thoughtfully arranged around your traditions.
+              {t("heroText")}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4 md:mt-7">
@@ -46,7 +44,7 @@ export function HeroSection() {
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-burgundy transition-colors hover:bg-gold-second md:px-7 md:py-3.5"
               >
-                Start Planning
+                {nav("startPlanning")}
                 <ArrowRight size={20} />
               </Link>
 
@@ -57,7 +55,7 @@ export function HeroSection() {
                 <span className="flex size-11 items-center justify-center rounded-full border-2 border-gold transition-colors group-hover:bg-gold group-hover:text-burgundy md:size-12">
                   <Images size={18} />
                 </span>
-                Explore Gallery
+                {t("galleryCta")}
               </Link>
             </div>
 
@@ -68,7 +66,7 @@ export function HeroSection() {
         <div className="relative z-10 mx-auto mt-8 w-[92%] max-w-md sm:max-w-lg md:absolute md:bottom-0 md:right-0 md:mx-0 md:mt-0 md:w-[56%] md:max-w-[950px]">
           <Image
             src="/ahati_hero_image.png"
-            alt="Ahati wedding couple"
+            alt={t("heroImageAlt")}
             width={825}
             height={550}
             priority
@@ -79,9 +77,7 @@ export function HeroSection() {
           {/* Badge */}
           <div className="absolute bottom-[24%] right-0 flex -rotate-6 items-center gap-2 bg-ivory px-3 py-2 shadow-lg sm:px-4 sm:py-3 md:right-[3%] md:gap-3 md:px-6 md:py-4">
             <p className="font-display text-xs font-extrabold uppercase leading-tight text-burgundy sm:text-sm md:text-lg lg:text-xl">
-              Ethiopian Orthodox
-              <br />
-              Wedding Planning
+              {t("heroBadge")}
             </p>
             <Asterisk
               className="size-4 text-burgundy md:size-5"

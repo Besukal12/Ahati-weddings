@@ -1,11 +1,12 @@
 import { Asterisk } from "lucide-react";
-import { Navbar } from "@/components/ui/Navbar";
+import {Navbar} from "@/components/ui/Navbar";
+import {useTranslations} from "next-intl";
 
 type Props = { eyebrow: string; bgWord: string; line1: string; line2: string; text: string };
 
-const TICKER = ["Plan", "Celebrate", "Remember", "Ahati Weddings"];
-
-export function PageHero({ eyebrow, bgWord, line1, line2, text }: Props) {
+export function PageHero({eyebrow,bgWord,line1,line2,text}:Props){
+  const brand=useTranslations("brand");
+  const ticker=[...brand("tagline").split(" • "),"Ahati Weddings"];
   return (
     <header className="relative isolate overflow-hidden bg-burgundy">
       <Navbar />
@@ -44,7 +45,7 @@ export function PageHero({ eyebrow, bgWord, line1, line2, text }: Props) {
         <div className="flex w-max animate-marquee whitespace-nowrap font-heading text-sm uppercase tracking-widest text-burgundy sm:text-base">
           {[0, 1].map((k) => (
             <div key={k} className="flex shrink-0">
-              {[...TICKER, ...TICKER, ...TICKER].map((t, i) => (
+              {[...ticker,...ticker,...ticker].map((t,i)=>(
                 <span key={i} className="mx-5">{t} <span className="mx-5">✦</span></span>
               ))}
             </div>

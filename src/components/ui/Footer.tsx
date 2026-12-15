@@ -1,28 +1,29 @@
-import Link from "next/link";
+import {Link} from "@/i18n/navigation";
 import { ArrowRight } from "lucide-react";
 import { SOCIALS } from "./SocialIcons";
 import { CurrentYear } from "./CurrentYear";
+import {useTranslations} from "next-intl";
 
 /* ---------- Content (edit text and links here) ---------- */
 const LINK_GROUPS = [
   {
-    title: "Planning",
+    title: "planning",
     links: [
-      { label: "Our Packages", href: "/services" },
-      { label: "Planning Areas", href: "/services/budget-management" },
-      { label: "Vendor Coordination", href: "/vendors" },
-      { label: "Wedding Gallery", href: "/gallery" },
+      {labelKey:"packages",href:"/services"},
+      {labelKey:"areas",href:"/services/budget-management"},
+      {labelKey:"vendorCoordination",href:"/vendors"},
+      {labelKey:"gallery",href:"/gallery"},
     ],
   },
   {
-    title: "About",
+    title: "about",
     links: [
-      { label: "Our Story", href: "/about" },
-      { label: "FAQs", href: "/faqs" },
-      { label: "Contact", href: "/contact" },
+      {labelKey:"story",href:"/about"},
+      {labelKey:"faqs",href:"/faqs"},
+      {labelKey:"contact",href:"/contact"},
     ],
   },
-];
+] as const;
 
 /* ---------- Shared styles ---------- */
 const headingStyle = "font-heading text-base uppercase tracking-wide text-gold-second";
@@ -31,23 +32,24 @@ const linkStyle =
 
 /* ---------- Link columns ---------- */
 function FooterLinks() {
+  const t=useTranslations("footer");
   return (
     <nav
-      aria-label="Footer"
+      aria-label={t("footerNavigation")}
       className="grid grid-cols-2 gap-x-8 gap-y-8 lg:flex lg:gap-16 xl:gap-24"
     >
       {LINK_GROUPS.map((group) => (
         <div key={group.title}>
-          <h3 className={headingStyle}>{group.title}</h3>
+          <h3 className={headingStyle}>{t(group.title)}</h3>
 
           <ul className="mt-3 flex flex-col gap-1.5">
             {group.links.map((link) => (
-              <li key={link.label}>
+              <li key={link.labelKey}>
                 <Link
                   href={link.href}
                   className={`text-sm sm:text-base ${linkStyle}`}
                 >
-                  {link.label}
+                  {t(link.labelKey)}
                 </Link>
               </li>
             ))}
@@ -60,15 +62,16 @@ function FooterLinks() {
 
 /* ---------- "Let's Talk" block ---------- */
 function ContactBlock() {
+  const t=useTranslations("footer");
   return (
     <div className="flex w-full min-w-0 max-w-md flex-col items-start gap-4">
-      <h3 className={headingStyle}>Let&apos;s Talk</h3>
+      <h3 className={headingStyle}>{t("talk")}</h3>
 
       <Link
         href="/contact"
         className="group flex w-full items-center justify-between rounded-full bg-ivory py-3 pl-6 pr-4 font-semibold text-burgundy transition-colors hover:bg-gold hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       >
-        Start planning
+        {t("start")}
         <ArrowRight
           size={20}
           className="transition-transform duration-300 group-hover:translate-x-1"
@@ -97,7 +100,8 @@ function ContactBlock() {
 }
 
 /* ---------- Spinning badge ---------- */
-function Badge() {
+function Badge(){
+  const brand=useTranslations("brand");
   return (
     <div
       aria-hidden
@@ -115,7 +119,7 @@ function Badge() {
         </defs>
         <text className="fill-burgundy font-heading text-[9.5px] uppercase tracking-[0.14em]">
           <textPath href="#footer-badge-circle">
-            Ahati Weddings &bull; Plan &bull; Celebrate &bull; Remember &bull;
+            {`Ahati Weddings • ${brand("tagline")} •`}
           </textPath>
         </text>
       </svg>
@@ -149,6 +153,7 @@ function Wordmark() {
 
 /* ---------- Footer ---------- */
 export function Footer() {
+  const t=useTranslations("footer");
   return (
     <footer className="w-full bg-ivory p-3 sm:p-4">
       <div className="mx-auto w-full max-w-[1600px] overflow-hidden rounded-3xl bg-burgundy px-6 pt-8 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12">
@@ -166,7 +171,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <p className="py-5 text-center text-xs text-ivory/80 sm:text-left sm:text-sm">
-          &copy; <CurrentYear /> Ahati Weddings. All rights reserved.
+          &copy; <CurrentYear /> Ahati Weddings. {t("copyright")}
         </p>
       </div>
     </footer>

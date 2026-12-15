@@ -2,24 +2,22 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Asterisk, Flower } from "lucide-react";
+import {Link} from "@/i18n/navigation";
+import {ArrowRight,Asterisk,Flower} from "lucide-react";
+import {useTranslations} from "next-intl";
 
 const STYLES = [
   {
-    label: "Traditional Elegance",
     slug: "traditional-elegance",
     main: "/Ahati-decor2.jpg",
     side: "/Ahati-decor.jpg",
   },
   {
-    label: "Modern Luxury",
     slug: "modern-luxury",
     main: "/Ahati-decor.jpg",
     side: "/Ahati-decor.webp",
   },
   {
-    label: "Cultural Fusion",
     slug: "cultural-fusion",
     main: "/ahati_hero_image.png",
     side: "/ahati_hero_image.png",
@@ -63,8 +61,9 @@ function Photo({
   );
 }
 
-export default function StylesSection() {
-  const [active, setActive] = useState(0);
+export default function StylesSection(){
+  const t=useTranslations("home");const labels=t.raw("styleNames") as string[];
+  const [active,setActive]=useState(0);
   const current = STYLES[active];
 
   return (
@@ -103,26 +102,22 @@ export default function StylesSection() {
         <div className="flex flex-col items-start">
           <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm md:text-base">
             <Asterisk className="size-5 md:size-6" strokeWidth={3} />
-            <span>Find Your Style</span>
+            <span>{t("stylesEyebrow")}</span>
           </div>
 
           <h2 className="font-heading text-[clamp(2.75rem,10vw,4rem)] uppercase leading-[0.95] text-ivory lg:text-[clamp(2.5rem,4vw,4.25rem)]">
-            Discover
-            <br />
-            your wedding
-            <br />
-            style
+            {t("stylesTitle")}
           </h2>
 
           <p className="mt-5 max-w-sm text-base font-medium leading-snug text-ivory/90 sm:text-lg">
-            From traditional to modern, explore different themes and aesthetics.
+            {t("stylesText")}
           </p>
 
           <Link
             href={`/styles/${current.slug}`}
             className="group mt-6 inline-flex items-center gap-2 rounded-full border-2 border-ivory/80 px-6 py-2.5 text-sm font-bold text-ivory transition-colors hover:border-gold hover:bg-gold sm:text-base"
           >
-            Explore Styles
+            {t("stylesExplore")}
             <ArrowRight
               size={18}
               className="transition-transform duration-300 group-hover:translate-x-1"
@@ -132,7 +127,7 @@ export default function StylesSection() {
 
         {/* RIGHT: numbered list */}
         <ul className="flex flex-col gap-5 border-white/20 sm:gap-6 lg:border-l lg:pl-8 xl:pl-10">
-          {STYLES.map(({ label, slug }, i) => {
+          {STYLES.map(({slug},i)=>{
             const isActive = i === active;
             return (
               <li key={slug}>
@@ -158,7 +153,7 @@ export default function StylesSection() {
                       isActive ? "text-gold-second" : "text-ivory"
                     }`}
                   >
-                    {label}
+                    {labels[i]}
                   </span>
                 </button>
               </li>

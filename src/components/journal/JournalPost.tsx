@@ -1,12 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
+import {Link} from "@/i18n/navigation";
 import { ArrowLeft, ArrowRight, Asterisk } from "lucide-react";
 import type { Post } from "@/lib/posts";
 import { formatDate, PostCard } from "./PostCard";
-import { Navbar } from "@/components/ui/Navbar";
+import {Navbar} from "@/components/ui/Navbar";
+import {useTranslations,useLocale} from "next-intl";
 
 function sectionId(heading: string) {
-  return heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return heading.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/(^-|-$)/g,"");
 }
 
 export function JournalPost({
@@ -16,6 +17,7 @@ export function JournalPost({
   post: Post;
   relatedPosts: Post[];
 }) {
+  const t=useTranslations("journal");const locale=useLocale();
   return (
     <main>
       <header className="relative isolate overflow-hidden bg-burgundy">
@@ -25,7 +27,7 @@ export function JournalPost({
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 select-none overflow-hidden text-center font-heading text-[clamp(6rem,24vw,22rem)] uppercase leading-[0.8] text-gold-second opacity-20 [-webkit-text-fill-color:transparent] [-webkit-text-stroke:2px_currentColor]"
         >
-          Journal
+          {t("bgWord")}
         </span>
 
         <div className="mx-auto w-[90%] max-w-[1400px] pb-14 pt-32 sm:pb-16 sm:pt-36 md:pb-20 md:pt-44">
@@ -37,7 +39,7 @@ export function JournalPost({
               size={18}
               className="transition-transform group-hover:-translate-x-1"
             />
-            Back to Journal
+            {t("back")}
           </Link>
 
           <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm">
@@ -54,7 +56,7 @@ export function JournalPost({
           </p>
 
           <p className="mt-6 text-xs font-bold uppercase tracking-wider text-ivory/65 sm:text-sm">
-            {formatDate(post.date)}
+            {formatDate(post.date,locale)}
             <span aria-hidden className="px-2 text-gold">
               &bull;
             </span>
@@ -66,14 +68,14 @@ export function JournalPost({
       </header>
 
       <section
-        aria-label="Article"
+        aria-label={t("article")}
         className="bg-ivory pb-14 pt-8 sm:pb-16 sm:pt-10 md:pb-20"
       >
         <div className="mx-auto w-[90%] max-w-[1400px]">
           <div className="relative aspect-[16/9] max-h-[44rem] overflow-hidden rounded-2xl bg-burgundy sm:rounded-3xl">
             <Image
               src={post.image}
-              alt={`${post.title} - Ahati Weddings journal`}
+              alt={t("imageAlt",{title:post.title})}
               fill
               priority
               sizes="(max-width: 768px) 90vw, 1400px"
@@ -85,7 +87,7 @@ export function JournalPost({
             <article className="min-w-0">
               <div className="mb-8 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm">
                 <Asterisk className="size-5" strokeWidth={3} />
-                <span>From the Ahati Journal</span>
+                <span>{t("from")}</span>
               </div>
 
               <div className="space-y-10 sm:space-y-12">
@@ -132,7 +134,7 @@ export function JournalPost({
                 href="/journal"
                 className="group mt-10 inline-flex items-center gap-2 rounded-full border-2 border-burgundy px-6 py-3 font-bold text-burgundy transition-colors hover:border-gold hover:bg-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
               >
-                More Journal Stories
+                {t("more")}
                 <ArrowRight
                   size={18}
                   className="transition-transform group-hover:translate-x-1"
@@ -142,9 +144,9 @@ export function JournalPost({
 
             <aside className="h-fit rounded-2xl bg-burgundy p-6 text-ivory lg:sticky lg:top-8">
               <h2 className="font-heading text-xl uppercase text-gold-second sm:text-2xl">
-                In this story
+                {t("contents")}
               </h2>
-              <nav aria-label="Article contents" className="mt-4">
+              <nav aria-label={t("articleContents")} className="mt-4">
                 <ol className="space-y-3">
                   {post.sections.map((section, index) => (
                     <li key={section.heading}>
@@ -165,7 +167,7 @@ export function JournalPost({
                 href="/contact"
                 className="mt-6 inline-flex items-center gap-2 font-bold text-gold-second transition-colors hover:text-gold"
               >
-                Start planning
+                {t("start")}
                 <ArrowRight size={17} />
               </Link>
             </aside>
@@ -182,13 +184,13 @@ export function JournalPost({
             <div className="mb-8 sm:mb-10">
               <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm">
                 <Asterisk className="size-5" strokeWidth={3} />
-                <span>Keep exploring</span>
+                <span>{t("keep")}</span>
               </div>
               <h2
                 id="related-stories-heading"
                 className="font-heading text-[clamp(2.5rem,8vw,4rem)] uppercase leading-[0.95] text-burgundy"
               >
-                More stories for you
+                {t("moreStories")}
               </h2>
             </div>
 

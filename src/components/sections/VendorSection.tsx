@@ -1,35 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Asterisk } from "lucide-react";
+import {Link} from "@/i18n/navigation";
+import {ArrowRight,Asterisk} from "lucide-react";
+import {useTranslations} from "next-intl";
 
-const VENDORS = [
-  {
-    label: "Full Production",
-    href: "/vendors?category=music",
-    image: "/wedding-production.webp",
-    alt: "DJ mixing on a console",
-  },
-  {
-    label: "Floral & Decor",
-    href: "/vendors?category=floral",
-    image: "/Ahati-decor.jpg",
-    alt: "Bouquet of white and peach roses on a table",
-  },
-  {
-    label: "Makeup & Beauty",
-    href: "/vendors?category=makeup",
-    image: "/ahati_hero_image.png",
-    alt: "Bride having her makeup applied",
-  },
-  {
-    label: "Venues",
-    href: "/vendors?category=styling",
-    image: "/Ahati-decor.webp",
-    alt: "Bride with curly hair and floral hairpiece",
-  },
-];
-
-export function VendorSection() {
+export function VendorSection(){
+  const t=useTranslations("home");const cards=t.raw("vendorCards") as {label:string;alt:string;href:string;image:string}[];
   return (
     <section className="relative bg-ivory py-16 md:py-20 lg:py-24">
       <div className="mx-auto grid w-[90%] max-w-[1400px] items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 xl:gap-16">
@@ -37,23 +12,22 @@ export function VendorSection() {
         <div className="flex flex-col items-start z-10">
           <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm md:text-base">
             <Asterisk className="size-5 md:size-6" strokeWidth={3} />
-            <span>Vendor Coordination</span>
+            <span>{t("vendorEyebrow")}</span>
           </div>
 
           <h2 className="font-heading text-[clamp(3rem,12vw,4.5rem)] uppercase leading-[0.9] text-burgundy lg:text-[clamp(3.5rem,5.5vw,5.5rem)]">
-            <span className="block">The right</span>
-            <span className="block">people, aligned</span>
+            {t("vendorTitle")}
           </h2>
 
           <p className="mt-5 max-w-sm text-base font-medium leading-snug text-texts sm:text-lg md:mt-6">
-            Vendor management is one part of Ahati’s full planning service. We help bring suppliers into the wedding plan, timeline, and budget.
+            {t("vendorText")}
           </p>
 
           <Link
             href="/vendors"
             className="group mt-6 inline-flex items-center gap-2 rounded-full border-2 border-burgundy px-6 py-2.5 text-sm font-bold text-burgundy transition-colors hover:border-gold hover:bg-gold sm:text-base"
           >
-            Explore Coordination
+            {t("vendorExplore")}
             <ArrowRight
               size={18}
               className="transition-transform duration-300 group-hover:translate-x-1"
@@ -62,13 +36,12 @@ export function VendorSection() {
         </div>
 
         <div aria-hidden className="absolute text-right flex w-[92%] flex-col justify-end-safe whitespace-nowrap font-heading text-[clamp(3rem,20vw,15rem)] uppercase leading-none text-burgundy opacity-30 [-webkit-text-fill-color:transparent] [-webkit-text-stroke:2px_currentColor] md:opacity-40 md:[-webkit-text-stroke:3px_currentColor]">
-          <span>Wedding</span>
-          <span>Planning</span>
+          <span>{t("vendorDecor")}</span>
         </div>
 
         {/* RIGHT: cards */}
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-          {VENDORS.map(({ label, href, image, alt }) => (
+          {cards.map(({label,href,image,alt})=>(
             <li key={label}>
               <Link
                 href={href}

@@ -1,7 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Asterisk, Camera, Clapperboard } from "lucide-react";
-import { GALLERY_PHOTOS, GALLERY_VIDEOS } from "@/lib/gallery";
+import {Link} from "@/i18n/navigation";
+import {ArrowRight,Asterisk,Camera,Clapperboard} from "lucide-react";
+import {useTranslations} from "next-intl";
+
 
 function getVideoEmbedUrl(rawUrl: string) {
   let url: URL;
@@ -46,19 +47,21 @@ function getVideoEmbedUrl(rawUrl: string) {
   return null;
 }
 
-function PhotoGallery() {
-  if (GALLERY_PHOTOS.length === 0) {
+type Photo={src:string;alt:string;title:string;category:string};
+type Video={title:string;url:string};
+function PhotoGallery({photos}:{photos:Photo[]}){
+  const t=useTranslations("gallery");
+  if (photos.length === 0) {
     return (
       <div className="rounded-3xl border-2 border-dashed border-burgundy/20 bg-white/70 px-6 py-12 text-center sm:px-10 sm:py-16">
         <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-gold-second text-burgundy">
           <Camera size={26} strokeWidth={1.7} />
         </div>
         <h3 className="mt-5 font-heading text-2xl uppercase text-burgundy sm:text-3xl">
-          Photos are on the way
+          {t("emptyPhotos")}
         </h3>
         <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-texts sm:text-base">
-          This space is ready for Ahati wedding photography. Portfolio images
-          will be added here.
+          {t("emptyPhotosText")}
         </p>
       </div>
     );
@@ -66,7 +69,7 @@ function PhotoGallery() {
 
   return (
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {GALLERY_PHOTOS.map((photo) => (
+      {photos.map((photo)=>(
         <li key={photo.src}>
           <figure className="group relative overflow-hidden rounded-2xl bg-burgundy">
             <div className="relative aspect-[4/5]">
@@ -97,8 +100,9 @@ function PhotoGallery() {
   );
 }
 
-function VideoGallery() {
-  if (GALLERY_VIDEOS.length === 0) {
+function VideoGallery({videos}:{videos:Video[]}){
+  const t=useTranslations("gallery");
+  if (videos.length === 0) {
     return (
       <div className="rounded-3xl border border-white/15 bg-white/[0.04] px-6 py-10 sm:px-10 sm:py-12">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-7">
@@ -107,11 +111,10 @@ function VideoGallery() {
           </div>
           <div>
             <h3 className="font-heading text-2xl uppercase text-ivory sm:text-3xl">
-              Films coming soon
+              {t("emptyVideos")}
             </h3>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ivory/75 sm:text-base">
-              YouTube and Vimeo wedding films will have a dedicated space here
-              alongside the photo gallery.
+              {t("emptyVideosText")}
             </p>
           </div>
         </div>
@@ -121,7 +124,7 @@ function VideoGallery() {
 
   return (
     <ul className="grid gap-5 md:grid-cols-2">
-      {GALLERY_VIDEOS.map((video) => {
+      {videos.map((video)=>{
         const embedUrl = getVideoEmbedUrl(video.url);
 
         return (
@@ -141,7 +144,7 @@ function VideoGallery() {
               />
             ) : (
               <div className="flex aspect-video items-center justify-center px-6 text-center text-sm text-ivory/75">
-                This video needs a valid YouTube or Vimeo URL.
+                {t("invalidVideo")}
               </div>
             )}
             <h3 className="p-4 font-heading text-xl uppercase text-ivory sm:text-2xl">
@@ -154,7 +157,9 @@ function VideoGallery() {
   );
 }
 
-export function GalleryContent() {
+export function GalleryContent(){
+  const t=useTranslations("gallery");
+  const photos=t.raw("photos") as Photo[];const videos=t.raw("videos") as Video[];
   return (
     <main>
       <section
@@ -165,22 +170,20 @@ export function GalleryContent() {
           <div className="mb-8 max-w-2xl sm:mb-10">
             <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm">
               <Asterisk className="size-5" strokeWidth={3} />
-              <span>Photo Gallery</span>
+              <span>{t("photos")}</span>
             </div>
             <h2
               id="gallery-photos-heading"
               className="font-heading text-[clamp(2.75rem,9vw,5rem)] uppercase leading-[0.94] text-burgundy"
             >
-              The celebrations
-              <br className="hidden sm:block" /> we bring together
+              {t("title")}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-texts sm:text-lg">
-              A closer look at wedding days, thoughtful details, and the
-              moments in between.
+              {t("text")}
             </p>
           </div>
 
-          <PhotoGallery />
+          <PhotoGallery photos={photos}/>
         </div>
       </section>
 
@@ -192,23 +195,23 @@ export function GalleryContent() {
           <div className="mb-8 max-w-2xl sm:mb-10">
             <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold sm:text-sm">
               <Asterisk className="size-5" strokeWidth={3} />
-              <span>Video Highlights</span>
+              <span>{t("videos")}</span>
             </div>
             <h2
               id="gallery-videos-heading"
               className="font-heading text-[clamp(2.75rem,9vw,5rem)] uppercase leading-[0.94] text-ivory"
             >
-              Moments in motion
+              {t("moments")}
             </h2>
           </div>
 
-          <VideoGallery />
+          <VideoGallery videos={videos}/>
 
           <Link
             href="/contact"
             className="group mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-bold text-burgundy transition-colors hover:bg-gold-second focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-second"
           >
-            Start planning
+            {t("start")}
             <ArrowRight
               size={18}
               className="transition-transform group-hover:translate-x-1"
