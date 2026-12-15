@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
 import { JournalCta } from "@/components/journal/JournalCta";
 import { Footer } from "@/components/ui/Footer";
+import en from "@/messages/en.json";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -121,9 +123,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        {children}
-        <JournalCta />
-        <Footer />
+        <NextIntlClientProvider locale="en" messages={en}>
+          {children}
+          <JournalCta />
+          <Footer />
+        </NextIntlClientProvider>
       </body>
     </html>
   );
